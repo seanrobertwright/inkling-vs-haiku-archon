@@ -1,0 +1,13 @@
+# Archon config layer: every tier runs Inkling-2-mini, served locally by Strata,
+# through the Pi provider. Load with: archon workflow run ... --config configs/inkling.yaml
+assistant: pi
+tiers:
+  small:
+    provider: pi
+    model: strata/inkling-2-mini-sq-20
+  medium:
+    provider: pi
+    model: strata/inkling-2-mini-sq-20
+  large:
+    provider: pi
+    model: strata/inkling-2-mini-sq-20

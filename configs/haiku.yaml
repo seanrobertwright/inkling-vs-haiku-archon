@@ -1,0 +1,13 @@
+# Archon config layer: every tier runs Claude Haiku 5.5 through the Claude provider
+# (the Claude Code CLI). Load with: archon workflow run ... --config configs/haiku.yaml
+assistant: claude
+tiers:
+  small:
+    provider: claude
+    model: claude-haiku-5-5
+  medium:
+    provider: claude
+    model: claude-haiku-5-5
+  large:
+    provider: claude
+    model: claude-haiku-5-5
