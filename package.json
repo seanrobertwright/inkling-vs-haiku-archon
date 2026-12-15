@@ -1,0 +1,10 @@
+{
+  "name": "inkling-todos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A simple TODO list web app",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}

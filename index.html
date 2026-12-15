@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inkling Todos</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>Inkling Todos</h1>
+    <p class="tagline">Keep track of what needs doing.</p>
+  </header>
+
+  <form class="new-todo" id="new-todo-form">
+    <input id="new-todo" data-testid="new-todo" type="text" placeholder="What needs doing?" aria-label="New todo" autocomplete="off">
+  </form>
+
+  <div class="controls" role="group" aria-label="Filter todos">
+    <button type="button" id="filter-all" data-testid="filter-all" aria-pressed="true">All</button>
+    <button type="button" id="filter-active" data-testid="filter-active" aria-pressed="false">Active</button>
+    <button type="button" id="filter-completed" data-testid="filter-completed" aria-pressed="false">Completed</button>
+  </div>
+
+  <ul id="todo-list" data-testid="todo-list" class="todo-list"></ul>
+
+  <p id="empty-state" data-testid="empty-state" class="empty-state">Nothing here yet — add your first todo above.</p>
+
+  <footer class="footer">
+    <span id="items-left" data-testid="items-left" class="counter">0 items left</span>
+    <button type="button" id="clear-completed" data-testid="clear-completed" class="clear-completed" hidden>Clear completed</button>
+  </footer>
+</main>
+<script type="module" src="src/app.js"></script>
+</body>
+</html>
