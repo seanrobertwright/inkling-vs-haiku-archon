@@ -1,6 +1,16 @@
-# Archon config layer: every tier runs Claude Haiku 5.5 through the Claude provider
-# (the Claude Code CLI). Load with: archon workflow run ... --config configs/haiku.yaml
+# Archon config layer: the whole run uses Claude Haiku 5.5 through the Claude provider
+# (the Claude Code CLI), and no other model.
+# Load with: archon workflow run ... --config configs/haiku.yaml
+#
+# - The default assistant, its default model and every tier resolve to the one model.
+# - settingSources: [] loads no Claude settings files at all: no CLAUDE.md from this or
+#   any parent folder, and no personal hooks, plugins, skills or custom agents, so
+#   nothing outside the work order steers the run or pins another model.
 assistant: claude
+assistants:
+  claude:
+    model: claude-haiku-5-5
+    settingSources: []
 tiers:
   small:
     provider: claude

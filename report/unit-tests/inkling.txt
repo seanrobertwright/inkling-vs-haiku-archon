@@ -1,0 +1,22 @@
+$ npm test   (exit 0, 536 ms)
+
+> inkling-todos@1.0.0 test
+> node --test
+
+✔ addTodo trims text and appends (1.3152ms)
+✔ addTodo ignores empty/whitespace input (0.1207ms)
+✔ toggleTodo flips completed state (0.1377ms)
+✔ editTodo trims and saves, deletes on empty (0.6089ms)
+✔ deleteTodo removes the todo (0.1552ms)
+✔ clearCompleted removes only completed (0.1302ms)
+✔ filterTodos filters by status (0.1493ms)
+✔ counterText wording (0.1162ms)
+✔ parseTodos tolerates corrupt data (0.2887ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 100.1031

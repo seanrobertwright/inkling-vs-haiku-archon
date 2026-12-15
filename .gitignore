@@ -1,0 +1,3 @@
+node_modules/
+# Unsanitised captures; the cleaned copies live in logs/strata/.
+logs/raw/

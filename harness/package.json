@@ -1,0 +1,1 @@
+{"name":"todo-comparison-harness","private":true,"type":"module","description":"Grades each model-built TODO app: browser acceptance checks, accessibility scan, screenshots and metrics.","devDependencies":{"@axe-core/playwright":"^4.14.1","playwright":"^1.66.0"}}

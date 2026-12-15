@@ -1,0 +1,221 @@
+{
+  "source": "Pi session log (summary only)",
+  "sessionId": "01a27711",
+  "modelsSeen": {
+    "strata/inkling-2-mini-sq-20": 11
+  },
+  "modelChanges": [
+    "strata/inkling-2-mini-sq-20"
+  ],
+  "thinkingLevel": "off",
+  "contextFilesInSystemPrompt": [
+    "~\\AGENTS.md"
+  ],
+  "toolsOffered": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "structured_output"
+  ],
+  "calls": [
+    {
+      "at": "2026-12-15T00:19:38.882Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-537668598d014b1ebd3d1719",
+      "durationMs": 13736,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 8470,
+        "output": 59,
+        "thinking": 10,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:19:47.039Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-1607c47b1d8e479f9ed2ec3d",
+      "durationMs": 7808,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 118,
+        "output": 158,
+        "thinking": 121,
+        "cacheRead": 8528,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:20:24.360Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-f10fb21ff1cf47278688a9f6",
+      "durationMs": 37164,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 35,
+        "output": 881,
+        "thinking": 176,
+        "cacheRead": 8803,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:21:37.688Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-a7ee2041161d44b3b31d9a04",
+      "durationMs": 73194,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 7,
+        "output": 1643,
+        "thinking": 0,
+        "cacheRead": 9718,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:23:28.087Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-935985896be044c497a8f2a1",
+      "durationMs": 110301,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 7,
+        "output": 2510,
+        "thinking": 141,
+        "cacheRead": 11367,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:24:44.652Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-6e4d6432691642f9b5038149",
+      "durationMs": 76418,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 2517,
+        "output": 1614,
+        "thinking": 110,
+        "cacheRead": 11373,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:24:51.195Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-f0948ca51510430f894e8aee",
+      "durationMs": 5568,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 411,
+        "output": 102,
+        "thinking": 51,
+        "cacheRead": 15503,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:25:31.302Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-9177991814e64c9a9d07140b",
+      "durationMs": 39253,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 211,
+        "output": 848,
+        "thinking": 52,
+        "cacheRead": 16015,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:25:38.604Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-be8bd94b6b364e43ab95f512",
+      "durationMs": 7109,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 12,
+        "output": 156,
+        "thinking": 62,
+        "cacheRead": 17073,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:26:03.967Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-9ef3f14e164840e799bbfe4e",
+      "durationMs": 24860,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 333,
+        "output": 530,
+        "thinking": 10,
+        "cacheRead": 17240,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T00:26:12.094Z",
+      "provider": "strata",
+      "model": "inkling-2-mini-sq-20",
+      "responseId": "chatcmpl-144410974c9446238aa52477",
+      "durationMs": 7924,
+      "stopReason": "toolUse",
+      "tools": [
+        "structured_output"
+      ],
+      "usage": {
+        "input": 7,
+        "output": 174,
+        "thinking": 13,
+        "cacheRead": 18102,
+        "cacheWrite": 0
+      }
+    }
+  ]
+}

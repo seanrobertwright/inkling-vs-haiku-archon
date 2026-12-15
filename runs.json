@@ -1,0 +1,47 @@
+{
+  "workflow": "archon-implement",
+  "workOrder": "BRIEF.md",
+  "baselineBranch": "baseline",
+  "runs": {
+    "inkling": {
+      "label": "Inkling-2-mini",
+      "route": "Strata → Pi → Archon",
+      "provider": "pi",
+      "model": "strata/inkling-2-mini-sq-20",
+      "config": "configs/inkling.yaml",
+      "branch": "build/inkling-2-mini",
+      "runId": "1ae3838a-ca11-4380-ac1d-7d44658d0572"
+    },
+    "haiku": {
+      "label": "Claude Haiku 5.5",
+      "route": "Anthropic API → Claude Code CLI → Archon",
+      "provider": "claude",
+      "model": "claude-haiku-5-5",
+      "config": "configs/haiku.yaml",
+      "branch": "build/haiku-5-5",
+      "runId": "8fc2c26e-4990-4f65-8946-ad1674d15454"
+    }
+  },
+  "earlierAttempts": [
+    {
+      "runId": "788358a0-c39b-479a-8cb6-b0d4d0440230",
+      "model": "inkling",
+      "status": "failed",
+      "modelCalls": 0,
+      "reason": "Launch failed before any model call: the baseline branch did not yet exist in Archon's managed clone, so the worktree could not be created."
+    },
+    {
+      "runId": "f668a0d1-b80d-48fa-854d-9d5cc6ef1e29",
+      "model": "haiku",
+      "status": "failed",
+      "modelCalls": 0,
+      "reason": "Launch failed before any model call, for the same missing-baseline reason."
+    },
+    {
+      "runId": "5bad8013-c5b6-4ebc-929b-97647c3561e5",
+      "model": "haiku",
+      "status": "cancelled",
+      "reason": "Cancelled by the operator about a minute in and discarded: Claude Code had loaded the operator's personal CLAUDE.md from a parent folder, which the Inkling run did not get. Restarted with settingSources: [] so both models saw only the work order."
+    }
+  ]
+}

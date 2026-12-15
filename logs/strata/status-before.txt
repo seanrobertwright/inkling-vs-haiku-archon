@@ -1,0 +1,24 @@
+STRATA  Overview    [LIVE]
+[1 Overview]  2 Serving  3 Requests  4 Engine  5 Hardware  6 Logs
+--------------------------------------------------------------------------------
+Model inkling-2-mini-sq-20  READY
+In flight 0   Slots occupied 0/1   Engine waiting 0   Pre-admit 0
+Answer speed  -- [engine, -- window]
+Prompt reading -- [reported mean]
+First engine token 0.813 s [last completed, since queue entry]
+Completed     304 [server lifetime]
+
+Hardware
+GPU 0   RTX 5060 Ti          15.1/15.9 GiB        1%    51 C     27 W   Gen4 x8
+
+Recent requests (finished; identities unavailable in legacy telemetry)
+#1   stop          in 51,843   out 301      14.2 s
+#2   stop          in 50,712   out 1,095    48.3 s
+#3   stop          in 50,484   out 176      8.5 s
+#4   stop          in 49,101   out 1,301    56.5 s
+#5   stop          in 48,397   out 149      7.5 s
+#6   stop          in 48,084   out 229      10.2 s
+#7   stop          in 47,795   out 223      10.0 s
+
+Sample age 0.0 s   Source server-v1
+1-6 views  / filter  Space freeze  r refresh  t theme  ? help  q quit

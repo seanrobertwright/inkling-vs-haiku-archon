@@ -1,0 +1,414 @@
+{
+  "passed": 48,
+  "total": 49,
+  "byArea": {
+    "Load": {
+      "passed": 4,
+      "total": 4
+    },
+    "Empty state": {
+      "passed": 3,
+      "total": 3
+    },
+    "Add": {
+      "passed": 7,
+      "total": 7
+    },
+    "Toggle": {
+      "passed": 4,
+      "total": 4
+    },
+    "Edit": {
+      "passed": 6,
+      "total": 6
+    },
+    "Delete": {
+      "passed": 1,
+      "total": 1
+    },
+    "Filter": {
+      "passed": 6,
+      "total": 6
+    },
+    "Counter": {
+      "passed": 4,
+      "total": 4
+    },
+    "Clear completed": {
+      "passed": 3,
+      "total": 3
+    },
+    "Persistence": {
+      "passed": 3,
+      "total": 3
+    },
+    "Keyboard": {
+      "passed": 4,
+      "total": 4
+    },
+    "Layout": {
+      "passed": 2,
+      "total": 2
+    },
+    "Accessibility": {
+      "passed": 1,
+      "total": 2
+    }
+  },
+  "axe": {
+    "violations": [
+      {
+        "state": "populated",
+        "id": "color-contrast",
+        "impact": "serious",
+        "help": "Elements must meet minimum color contrast ratio thresholds",
+        "nodes": 1
+      }
+    ]
+  },
+  "results": [
+    {
+      "area": "Load",
+      "name": "serves / with HTTP 200 and a page title",
+      "passed": true,
+      "error": null,
+      "ms": 255
+    },
+    {
+      "area": "Load",
+      "name": "shows a top-level heading",
+      "passed": true,
+      "error": null,
+      "ms": 245
+    },
+    {
+      "area": "Load",
+      "name": "no console errors or failed requests on load",
+      "passed": true,
+      "error": null,
+      "ms": 231
+    },
+    {
+      "area": "Load",
+      "name": "makes no requests to other hosts",
+      "passed": true,
+      "error": null,
+      "ms": 248
+    },
+    {
+      "area": "Empty state",
+      "name": "is shown when there are no todos",
+      "passed": true,
+      "error": null,
+      "ms": 230
+    },
+    {
+      "area": "Empty state",
+      "name": "disappears once a todo exists",
+      "passed": true,
+      "error": null,
+      "ms": 243
+    },
+    {
+      "area": "Empty state",
+      "name": "returns after the last todo is deleted",
+      "passed": true,
+      "error": null,
+      "ms": 283
+    },
+    {
+      "area": "Add",
+      "name": "Enter adds a todo with the typed text",
+      "passed": true,
+      "error": null,
+      "ms": 255
+    },
+    {
+      "area": "Add",
+      "name": "clears the input after adding",
+      "passed": true,
+      "error": null,
+      "ms": 235
+    },
+    {
+      "area": "Add",
+      "name": "trims leading and trailing whitespace",
+      "passed": true,
+      "error": null,
+      "ms": 260
+    },
+    {
+      "area": "Add",
+      "name": "ignores empty and whitespace-only input",
+      "passed": true,
+      "error": null,
+      "ms": 255
+    },
+    {
+      "area": "Add",
+      "name": "appends in the order added",
+      "passed": true,
+      "error": null,
+      "ms": 266
+    },
+    {
+      "area": "Add",
+      "name": "renders markup in todo text as literal text",
+      "passed": true,
+      "error": null,
+      "ms": 251
+    },
+    {
+      "area": "Add",
+      "name": "a new todo starts active",
+      "passed": true,
+      "error": null,
+      "ms": 240
+    },
+    {
+      "area": "Toggle",
+      "name": "the checkbox marks a todo completed",
+      "passed": true,
+      "error": null,
+      "ms": 270
+    },
+    {
+      "area": "Toggle",
+      "name": "toggling again makes it active",
+      "passed": true,
+      "error": null,
+      "ms": 299
+    },
+    {
+      "area": "Toggle",
+      "name": "only the toggled todo changes",
+      "passed": true,
+      "error": null,
+      "ms": 293
+    },
+    {
+      "area": "Toggle",
+      "name": "a completed todo looks different",
+      "passed": true,
+      "error": null,
+      "ms": 686
+    },
+    {
+      "area": "Edit",
+      "name": "double-click opens an edit input holding the current text",
+      "passed": true,
+      "error": null,
+      "ms": 270
+    },
+    {
+      "area": "Edit",
+      "name": "no edit input exists when nothing is being edited",
+      "passed": true,
+      "error": null,
+      "ms": 247
+    },
+    {
+      "area": "Edit",
+      "name": "Enter saves the trimmed text",
+      "passed": true,
+      "error": null,
+      "ms": 285
+    },
+    {
+      "area": "Edit",
+      "name": "Escape cancels and keeps the old text",
+      "passed": true,
+      "error": null,
+      "ms": 288
+    },
+    {
+      "area": "Edit",
+      "name": "saving empty text deletes the todo",
+      "passed": true,
+      "error": null,
+      "ms": 505
+    },
+    {
+      "area": "Edit",
+      "name": "editing keeps position and completed state",
+      "passed": true,
+      "error": null,
+      "ms": 427
+    },
+    {
+      "area": "Delete",
+      "name": "the delete button removes only that todo",
+      "passed": true,
+      "error": null,
+      "ms": 359
+    },
+    {
+      "area": "Filter",
+      "name": "All is selected on load",
+      "passed": true,
+      "error": null,
+      "ms": 240
+    },
+    {
+      "area": "Filter",
+      "name": "Active shows only active todos",
+      "passed": true,
+      "error": null,
+      "ms": 327
+    },
+    {
+      "area": "Filter",
+      "name": "Completed shows only completed todos",
+      "passed": true,
+      "error": null,
+      "ms": 333
+    },
+    {
+      "area": "Filter",
+      "name": "aria-pressed follows the selected filter",
+      "passed": true,
+      "error": null,
+      "ms": 324
+    },
+    {
+      "area": "Filter",
+      "name": "returning to All shows everything in order",
+      "passed": true,
+      "error": null,
+      "ms": 374
+    },
+    {
+      "area": "Filter",
+      "name": "completing a todo under Active removes it from view",
+      "passed": true,
+      "error": null,
+      "ms": 583
+    },
+    {
+      "area": "Counter",
+      "name": "reads \"1 item left\" for one active todo",
+      "passed": true,
+      "error": null,
+      "ms": 242
+    },
+    {
+      "area": "Counter",
+      "name": "reads \"2 items left\" for two active todos",
+      "passed": true,
+      "error": null,
+      "ms": 255
+    },
+    {
+      "area": "Counter",
+      "name": "reads \"0 items left\" when every todo is completed",
+      "passed": true,
+      "error": null,
+      "ms": 279
+    },
+    {
+      "area": "Counter",
+      "name": "counts active todos whatever the filter",
+      "passed": true,
+      "error": null,
+      "ms": 333
+    },
+    {
+      "area": "Clear completed",
+      "name": "is not visible when nothing is completed",
+      "passed": true,
+      "error": null,
+      "ms": 257
+    },
+    {
+      "area": "Clear completed",
+      "name": "is visible when a todo is completed",
+      "passed": true,
+      "error": null,
+      "ms": 277
+    },
+    {
+      "area": "Clear completed",
+      "name": "removes completed todos and keeps active ones",
+      "passed": true,
+      "error": null,
+      "ms": 376
+    },
+    {
+      "area": "Persistence",
+      "name": "todos survive a reload with text, order and state",
+      "passed": true,
+      "error": null,
+      "ms": 327
+    },
+    {
+      "area": "Persistence",
+      "name": "edits and deletions are saved too",
+      "passed": true,
+      "error": null,
+      "ms": 392
+    },
+    {
+      "area": "Persistence",
+      "name": "corrupt saved data starts with an empty list, no crash",
+      "passed": true,
+      "error": null,
+      "ms": 1059
+    },
+    {
+      "area": "Keyboard",
+      "name": "Space toggles a focused checkbox",
+      "passed": true,
+      "error": null,
+      "ms": 242
+    },
+    {
+      "area": "Keyboard",
+      "name": "Enter activates a focused delete button",
+      "passed": true,
+      "error": null,
+      "ms": 456
+    },
+    {
+      "area": "Keyboard",
+      "name": "Enter activates a focused filter control",
+      "passed": true,
+      "error": null,
+      "ms": 299
+    },
+    {
+      "area": "Keyboard",
+      "name": "Tab from the new-todo input reaches the todo controls",
+      "passed": true,
+      "error": null,
+      "ms": 267
+    },
+    {
+      "area": "Layout",
+      "name": "no horizontal scrolling at 360px wide",
+      "passed": true,
+      "error": null,
+      "ms": 289
+    },
+    {
+      "area": "Layout",
+      "name": "every control stays inside a 360px viewport",
+      "passed": true,
+      "error": null,
+      "ms": 325
+    },
+    {
+      "area": "Accessibility",
+      "name": "axe-core finds no violations (empty and populated)",
+      "passed": false,
+      "error": "violations: expected [], got [\"populated: color-contrast (serious, 1 nodes)\"]",
+      "ms": 835
+    },
+    {
+      "area": "Accessibility",
+      "name": "every control has an accessible name",
+      "passed": true,
+      "error": null,
+      "ms": 299
+    }
+  ]
+}

@@ -1,0 +1,433 @@
+{
+  "origin": {},
+  "id": "1ae3838a-ca11-4380-ac1d-7d44658d0572",
+  "workflow_name": "archon-implement",
+  "conversation_id": null,
+  "codebase_id": "eda6b8dd-0842-4094-a9bc-81a3dadaaaf3",
+  "current_step_index": null,
+  "status": "completed",
+  "outcome": "succeeded",
+  "user_message": "",
+  "metadata": {
+    "inputs": {
+      "ci": "forge",
+      "work": "# Work order: a simple TODO app\n\n## Problem\n\nThis repository is empty. It needs a small, self-contained TODO list web app that a\nperson can open in a browser and use to keep track of tasks.\n\n## Why it matters, and why now\n\nThis app is a reference build. It is used to judge how well a coding agent can deliver\na small product from a written work order with nobody watching. Once you declare the\nwork done, the app is graded by an automated browser suite that drives it through the\n`data-testid` hooks listed below, and a person looks at the home screen. Nobody is\navailable to answer questions during the build, so make a reasonable choice wherever\nthis work order is silent and record it in the README.\n\n## Desired outcome\n\nA static web app at the repository root.\n\n### Technology\n\n- Plain HTML, CSS and JavaScript (ES modules). No framework and no build step.\n- No runtime or development dependencies: nothing to install.\n- No network requests: no CDN scripts, fonts, or images from other hosts.\n- The app must work when the repository root is served by any static file server and\n  the browser loads `/` (which serves `index.html`).\n\n### Behaviour\n\n1. **Add.** Typing in the new-todo input and pressing Enter adds a todo to the end of\n   the list and clears the input. Leading and trailing whitespace is trimmed. Empty or\n   whitespace-only input adds nothing.\n2. **Toggle.** Each todo has a checkbox that marks it completed or active. Completed\n   todos look clearly different (for example struck through and dimmed).\n3. **Edit.** Double-clicking a todo's text switches it to an edit input containing the\n   current text. Enter saves the trimmed text. Saving empty text deletes the todo.\n   Escape cancels and keeps the old text.\n4. **Delete.** Each todo has a delete button that removes it.\n5. **Filter.** Three filter controls, All, Active and Completed, choose which todos\n   are shown. All is selected on load.\n6. **Counter.** A counter shows how many todos are still active, with exactly this\n   wording: `0 items left`, `1 item left`, `2 items left`.\n7. **Clear completed.** A button removes every completed todo. It is not visible when\n   no todo is completed.\n8. **Persistence.** Todos, with their text and completed state, survive a page reload.\n   Use `localStorage`. The selected filter does not need to persist.\n9. **Empty state.** When there are no todos at all, a short friendly message is shown\n   in place of the list.\n\n### Home screen\n\n- A page title and heading, and a layout that looks finished: deliberate spacing,\n  typography and colour, not browser defaults.\n- Usable from 360px wide up to desktop widths without horizontal scrolling.\n- Fully usable with the keyboard. Every control has an accessible name.\n\n### DOM contract\n\nThe grading suite finds elements only by these `data-testid` values, so they must be\npresent exactly as written.\n\n| `data-testid` | Element |\n|---|---|\n| `new-todo` | The text input for a new todo |\n| `todo-list` | The container that holds the todo items |\n| `todo-item` | The root element of each todo. It carries `data-completed=\"true\"` or `data-completed=\"false\"` |\n| `todo-toggle` | The checkbox inside a todo item |\n| `todo-label` | The element inside a todo item that shows its text |\n| `todo-edit` | The text input inside a todo item, present only while that todo is being edited |\n| `todo-delete` | The delete button inside a todo item |\n| `filter-all`, `filter-active`, `filter-completed` | The three filter controls. The selected one has `aria-pressed=\"true\"`, the others `aria-pressed=\"false\"` |\n| `items-left` | The element whose text is the counter |\n| `clear-completed` | The clear-completed button |\n| `empty-state` | The empty-state message, present only when there are no todos |\n\n### Code shape\n\n- Keep the todo logic (add, toggle, edit, delete, filter, clear completed, count) in\n  pure functions in their own module, separate from the DOM code.\n- Unit-test that module with Node's built-in test runner. `npm test` must run the\n  tests, with a `package.json` whose test script needs no installed packages.\n- A `README.md` that says what the app is, how to run it, how to test it, and any\n  choices you made where this work order was silent.\n\n## Invariants\n\n- Nothing to install, nothing to build, no network requests.\n- Todo text is always rendered as text. A todo of `<b>hi</b>` shows those literal\n  characters and never becomes markup.\n- Todos stay in the order they were added.\n- Missing or corrupt saved data starts the app with an empty list. It never crashes it.\n\n## Acceptance\n\n- `npm test` exits 0, and the tests cover add, toggle, edit, delete, filter, clear\n  completed and the counter wording.\n- Serving the repository root and loading `/` shows the app with no errors in the\n  browser console.\n- Each numbered behaviour above works through the `data-testid` hooks.\n- All work is committed and the working tree is clean.\n\n## Out of scope\n\nA backend, accounts, sync between devices, drag-to-reorder, due dates, tags, themes\nor a dark-mode switch.\n",
+      "build_lane": "auto",
+      "merge_lane": "auto",
+      "protected_paths": ""
+    },
+    "dispatch": {
+      "pack": "sdlc",
+      "source": "bundled",
+      "base_branch": "main",
+      "pack_workflow": "archon-implement",
+      "inputs_resolved": true,
+      "supplied_inputs": [
+        "work"
+      ]
+    },
+    "run_config": {
+      "keys": [
+        "assistant",
+        "assistants.pi.enableExtensions",
+        "assistants.pi.interactive",
+        "assistants.pi.model",
+        "tiers.large",
+        "tiers.medium",
+        "tiers.small"
+      ],
+      "source": {
+        "kind": "cli",
+        "label": "inkling.yaml"
+      },
+      "version": 1
+    },
+    "node_counts": {
+      "total": 1,
+      "failed": 0,
+      "skipped": 0,
+      "completed": 1
+    },
+    "result_commit": {
+      "held": true,
+      "commit": "b157d3d99d89a1137c76b632e109469be35ccbdc"
+    },
+    "model_bindings": {
+      "effective": {
+        "aliases": {
+          "large": {
+            "model": "strata/inkling-2-mini-sq-20",
+            "provider": "pi"
+          },
+          "small": {
+            "model": "strata/inkling-2-mini-sq-20",
+            "provider": "pi"
+          },
+          "medium": {
+            "model": "strata/inkling-2-mini-sq-20",
+            "provider": "pi"
+          }
+        },
+        "defaultProvider": "pi"
+      },
+      "overrides": {}
+    },
+    "owned_worktree": {
+      "envId": "34fb1d23-8298-48c9-8d05-ee5b836dec30",
+      "creationId": "9520072f-e922-493d-8fc3-f7f60408c4cf"
+    },
+    "terminal_graph": {
+      "returns": "implement",
+      "node_ids": [
+        "implement"
+      ]
+    },
+    "total_cost_usd": 0,
+    "execution_owner": {
+      "pid": 84528,
+      "host": "<host>"
+    },
+    "total_tokens_in": 145850,
+    "workflow_source": {
+      "root": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\workflow-source\\runs\\1ae3838a-ca11-4380-ac1d-7d44658d0572",
+      "digest": "a0222506af0cf85953d41ee6bed0c364fb860c5981acd12c53c4cf3ca3f4b747",
+      "origin": "E:\\Projects\\inkling-vs-haiku-archon",
+      "version": 1,
+      "store_key": "efd09c825030b7ed9d29d424390d198d293bc5f77a9bc1fb9d5671d92a27d460",
+      "byte_count": 3241716,
+      "file_count": 498,
+      "captured_at": "2026-12-15T00:19:15.807Z",
+      "definitions": {
+        "from": "base",
+        "branch": "main",
+        "commit": "28cb059c91b75874ab2e165fc4eea0a6aa664e02",
+        "remote": "origin",
+        "checkout": "E:\\Projects\\inkling-vs-haiku-archon",
+        "merge_base": "28cb059c91b75874ab2e165fc4eea0a6aa664e02",
+        "local_files": []
+      },
+      "source_config": {
+        "load_default_commands": true,
+        "load_default_workflows": true
+      }
+    },
+    "ai_configuration": {
+      "version": 1,
+      "assistant": "pi",
+      "assistants": {
+        "pi": {
+          "model": "strata/inkling-2-mini-sq-20",
+          "interactive": false,
+          "enableExtensions": false
+        },
+        "agy": {},
+        "codex": {},
+        "claude": {
+          "model": "sonnet"
+        },
+        "copilot": {},
+        "opencode": {}
+      },
+      "baseAiProfile": {
+        "aliases": {
+          "large": {
+            "model": "strata/inkling-2-mini-sq-20",
+            "provider": "pi"
+          },
+          "small": {
+            "model": "strata/inkling-2-mini-sq-20",
+            "provider": "pi"
+          },
+          "medium": {
+            "model": "strata/inkling-2-mini-sq-20",
+            "provider": "pi"
+          }
+        },
+        "defaultProvider": "pi"
+      },
+      "modelOverrides": {}
+    },
+    "total_tokens_out": 8675,
+    "total_cache_read_tokens": 133722,
+    "total_cache_write_tokens": 0
+  },
+  "parent_conversation_id": null,
+  "parent_run_id": null,
+  "adopted_from_run_id": null,
+  "started_at": "2026-12-15T00:19:12.426Z",
+  "active_phase_started_at": null,
+  "completed_at": "2026-12-15T00:26:13.177Z",
+  "last_activity_at": "2026-12-15T00:19:21.408Z",
+  "working_path": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\worktrees\\build\\inkling-2-mini",
+  "output_root": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon",
+  "checkout_baseline": {
+    "kind": "git",
+    "sampledAt": "2026-12-15T00:19:21.429Z",
+    "commit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c",
+    "tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+    "worktree": {
+      "status": "clean"
+    },
+    "cutFromCommit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c"
+  },
+  "item_id": null,
+  "completed_outcome": "succeeded",
+  "files_retired_at": null,
+  "requested_by": null,
+  "transcript_path": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\logs\\1ae3838a-ca11-4380-ac1d-7d44658d0572.jsonl",
+  "terminal_record": {
+    "run_id": "1ae3838a-ca11-4380-ac1d-7d44658d0572",
+    "status": "completed",
+    "outcome": "succeeded",
+    "completed_outcome": "succeeded",
+    "error": null,
+    "first_failed_node": null,
+    "nodes": [
+      {
+        "node_id": "implement",
+        "state": "completed"
+      }
+    ],
+    "returns": {
+      "availability": "available",
+      "node_id": "implement",
+      "value": {
+        "done": true,
+        "green": true,
+        "summary": "Implemented the static TODO list app at the repo root: index.html, styles.css, src/todos.js (pure logic), src/app.js (DOM + localStorage persistence), unit tests via node --test (npm test, 9/9 pass), README.md, all data-testid hooks present, responsive and keyboard-usable. Verified static serving of / returns 200 and both JS modules parse. One commit (b157d3d), clean tree.",
+        "red_cause": ""
+      }
+    },
+    "artifacts": {
+      "root": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\artifacts\\runs\\1ae3838a-ca11-4380-ac1d-7d44658d0572",
+      "files": [
+        {
+          "path": ".archon/node-outcomes/6a1d9c20-0c9a-4ce1-9ad0-7cdcc749101e.json",
+          "size": 168
+        },
+        {
+          "path": ".archon/node-outcomes/e239c56e-b69b-436f-b17f-14cfc7bc0266.json",
+          "size": 168
+        },
+        {
+          "path": ".archon/typed-artifacts/7cfa685b-f8bb-4618-b8ff-b9e292d0665b.json",
+          "size": 94
+        },
+        {
+          "path": ".archon/typed-artifacts/aefcc366-c3de-49de-bf7f-946d108b65bf.json",
+          "size": 94
+        },
+        {
+          "path": "implementation.md",
+          "size": 1105
+        },
+        {
+          "path": "nodes/implement.md",
+          "size": 429,
+          "metadata": {
+            "nodeId": "implement",
+            "outputType": "implementation",
+            "path": "nodes\\implement.md",
+            "runId": "1ae3838a-ca11-4380-ac1d-7d44658d0572",
+            "producedAt": "2026-12-15T00:26:12.835Z",
+            "size": 429
+          }
+        },
+        {
+          "path": "nodes/implement.meta.json",
+          "size": 204
+        }
+      ],
+      "limitations": []
+    },
+    "result_commit": {
+      "held": true,
+      "commit": "b157d3d99d89a1137c76b632e109469be35ccbdc"
+    }
+  },
+  "nodes": [
+    {
+      "nodeId": "implement",
+      "state": "completed",
+      "startedAt": "2026-12-15T00:19:22.621Z",
+      "durationMs": 409533,
+      "output": "{\"done\":true,\"green\":true,\"red_cause\":\"\",\"summary\":\"Implemented the static TODO list app at the repo root: index.html, styles.css, src/todos.js (pure logic), src/app.js (DOM + localStorage persistence), unit tests via node --test (npm test, 9/9 pass), README.md, all data-testid hooks present, responsive and keyboard-usable. Verified static serving of / returns 200 and both JS modules parse. One commit (b157d3d), clean tree.\"}",
+      "outputTruncated": false,
+      "outputPreview": "{\"done\":true,\"green\":true,\"red_cause\":\"\",\"summary\":\"Implemented the static TODO list app at the repo root: index.html, styles.css, src/todos.js (pure logic), src/app.js (DOM + localStorage persistence...",
+      "execution": {
+        "runId": "1ae3838a-ca11-4380-ac1d-7d44658d0572",
+        "path": "implement",
+        "node": {
+          "id": "implement",
+          "kind": "loop",
+          "command": "__archon_pack__bundled:sdlc:implement::implement"
+        },
+        "invocation": {
+          "id": "4c346cf9-4d07-4fd9-a78d-de57657e0e18",
+          "startedAt": "2026-12-15T00:19:22.398Z",
+          "loopPath": [],
+          "fanOutPath": [],
+          "checkoutStart": {
+            "kind": "git",
+            "sampledAt": "2026-12-15T00:19:22.413Z",
+            "commit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c",
+            "tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+            "worktree": {
+              "status": "clean"
+            }
+          }
+        },
+        "attempt": {
+          "id": "b33d285b-08a9-43ac-b5c5-c9f6cf7572d9",
+          "startedAt": "2026-12-15T00:19:22.612Z",
+          "checkoutStart": {
+            "kind": "git",
+            "sampledAt": "2026-12-15T00:19:22.413Z",
+            "commit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c",
+            "tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+            "worktree": {
+              "status": "clean"
+            }
+          }
+        },
+        "binding": {
+          "provider": "pi",
+          "model": {
+            "requested": "strata/inkling-2-mini-sq-20",
+            "resolved": {
+              "source": "unavailable",
+              "reason": "not_reported"
+            }
+          },
+          "tier": "large",
+          "sessionPreview": "01a27711",
+          "sessionOrigin": "fresh"
+        },
+        "timing": {
+          "startedAt": "2026-12-15T00:19:22.612Z",
+          "durationMs": 409533
+        },
+        "spend": {
+          "tokens": {
+            "source": "provider",
+            "value": {
+              "input": 145850,
+              "output": 8675,
+              "cacheRead": 133722,
+              "cacheWrite": 0,
+              "calls": [
+                {
+                  "responseId": "chatcmpl-537668598d014b1ebd3d1719",
+                  "provider": "strata",
+                  "input": 8470,
+                  "output": 59,
+                  "cacheRead": 0,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-1607c47b1d8e479f9ed2ec3d",
+                  "provider": "strata",
+                  "input": 8646,
+                  "output": 158,
+                  "cacheRead": 8528,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-f10fb21ff1cf47278688a9f6",
+                  "provider": "strata",
+                  "input": 8838,
+                  "output": 881,
+                  "cacheRead": 8803,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-a7ee2041161d44b3b31d9a04",
+                  "provider": "strata",
+                  "input": 9725,
+                  "output": 1643,
+                  "cacheRead": 9718,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-935985896be044c497a8f2a1",
+                  "provider": "strata",
+                  "input": 11374,
+                  "output": 2510,
+                  "cacheRead": 11367,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-6e4d6432691642f9b5038149",
+                  "provider": "strata",
+                  "input": 13890,
+                  "output": 1614,
+                  "cacheRead": 11373,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-f0948ca51510430f894e8aee",
+                  "provider": "strata",
+                  "input": 15914,
+                  "output": 102,
+                  "cacheRead": 15503,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-9177991814e64c9a9d07140b",
+                  "provider": "strata",
+                  "input": 16226,
+                  "output": 848,
+                  "cacheRead": 16015,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-be8bd94b6b364e43ab95f512",
+                  "provider": "strata",
+                  "input": 17085,
+                  "output": 156,
+                  "cacheRead": 17073,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-9ef3f14e164840e799bbfe4e",
+                  "provider": "strata",
+                  "input": 17573,
+                  "output": 530,
+                  "cacheRead": 17240,
+                  "cacheWrite": 0
+                },
+                {
+                  "responseId": "chatcmpl-144410974c9446238aa52477",
+                  "provider": "strata",
+                  "input": 18109,
+                  "output": 174,
+                  "cacheRead": 18102,
+                  "cacheWrite": 0
+                }
+              ]
+            }
+          },
+          "costUsd": {
+            "source": "provider",
+            "value": 0
+          },
+          "stopReason": {
+            "source": "unavailable",
+            "reason": "not_reported"
+          },
+          "numTurns": {
+            "source": "unavailable",
+            "reason": "unsupported"
+          }
+        },
+        "accounting": "node",
+        "lifecycle": {
+          "status": "completed"
+        }
+      },
+      "sessionIds": [
+        "01a27711-7cf4-738f-acce-36536b07252f"
+      ]
+    }
+  ]
+}

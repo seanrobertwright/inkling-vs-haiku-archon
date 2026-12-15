@@ -1,0 +1,31 @@
+$ npm test   (exit 0, 526 ms)
+
+> todo-list@1.0.0 test
+> node --test test/todos.test.js test/storage.test.js
+
+✔ todos round-trip through storage with text and completed state (1.232ms)
+✔ nothing saved loads as an empty list (0.6727ms)
+✔ corrupt JSON loads as an empty list (0.1282ms)
+✔ saved data that is not an array loads as an empty list (0.1425ms)
+✔ malformed entries are dropped and valid ones kept (0.1454ms)
+✔ an unreadable storage loads as an empty list and saving does not throw (0.195ms)
+✔ add appends a trimmed todo to the end and leaves the input list alone (1.8605ms)
+✔ add ignores empty and whitespace-only text (0.1112ms)
+✔ toggle flips only the matching todo (0.1206ms)
+✔ toggle with an unknown id changes nothing (0.1175ms)
+✔ edit replaces the text with the trimmed value and keeps the position (0.1523ms)
+✔ edit to empty or whitespace-only text deletes the todo (0.1341ms)
+✔ delete removes only the matching todo (0.102ms)
+✔ filter returns all, active or completed todos in their original order (0.1479ms)
+✔ clear completed removes every completed todo and keeps the rest in order (0.1376ms)
+✔ hasCompleted reports whether any todo is completed (0.2022ms)
+✔ countActive counts only todos that are not completed (0.1169ms)
+✔ counter wording is singular only for exactly one item (0.0915ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 102.4211

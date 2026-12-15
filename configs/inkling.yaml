@@ -1,6 +1,16 @@
-# Archon config layer: every tier runs Inkling-2-mini, served locally by Strata,
-# through the Pi provider. Load with: archon workflow run ... --config configs/inkling.yaml
+# Archon config layer: the whole run uses Inkling-2-mini, served locally by Strata,
+# through the Pi provider, and no other model.
+# Load with: archon workflow run ... --config configs/inkling.yaml
+#
+# - The default assistant, its default model and every tier resolve to the one model.
+# - enableExtensions: false skips Pi extension discovery, so no installed extension
+#   (a subagent runner, for example) can call a different model.
 assistant: pi
+assistants:
+  pi:
+    model: strata/inkling-2-mini-sq-20
+    enableExtensions: false
+    interactive: false
 tiers:
   small:
     provider: pi

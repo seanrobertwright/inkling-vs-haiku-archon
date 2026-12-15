@@ -1,0 +1,25 @@
+{
+  "seed": [
+    {
+      "text": "Run both models through the same Archon workflow",
+      "done": true
+    },
+    {
+      "text": "Grade each app with the acceptance suite",
+      "done": true
+    },
+    {
+      "text": "Capture the home screens",
+      "done": false
+    },
+    {
+      "text": "Write up the comparison",
+      "done": false
+    },
+    {
+      "text": "Post it to Dynamous",
+      "done": false
+    }
+  ],
+  "notes": []
+}

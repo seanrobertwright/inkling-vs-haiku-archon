@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Refuses a commit whose staged text files contain this machine's user name (which also
+# covers the home path), the global git email, or a U+FFFD replacement character.
+# The strings are read from the environment so that this file never contains them.
+set -euo pipefail
+
+user="${USERNAME:-${USER:-$(whoami)}}"
+email="$(git config --global user.email || true)"
+replacement_char=$'\xef\xbf\xbd'
+
+patterns=("$user" "$replacement_char")
+if [ -n "$email" ]; then patterns+=("$email"); fi
+
+status=0
+while IFS= read -r -d '' file; do
+  for pattern in "${patterns[@]}"; do
+    # -I skips binary files, -F matches the string literally.
+    if git show ":$file" | grep -qIF -- "$pattern"; then
+      echo "pre-commit: staged file '$file' contains a private or broken string" >&2
+      status=1
+    fi
+  done
+done < <(git diff --cached --name-only --diff-filter=ACM -z)
+
+exit "$status"

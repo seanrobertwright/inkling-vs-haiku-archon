@@ -1,0 +1,347 @@
+{
+  "generatedFrom": "logs/, report/ and the build branches",
+  "workflow": "archon-implement",
+  "workOrder": "BRIEF.md",
+  "strata": {
+    "completedRequestsBefore": 304,
+    "model": "inkling-2-mini-sq-20",
+    "gpu": "RTX 5060 Ti (15.9 GiB)",
+    "completedRequestsAfter": 315,
+    "completedRequestsDelta": 11
+  },
+  "runs": {
+    "inkling": {
+      "label": "Inkling-2-mini",
+      "route": "Strata → Pi → Archon",
+      "provider": "pi",
+      "modelRequested": "strata/inkling-2-mini-sq-20",
+      "tier": "large",
+      "runId": "1ae3838a-ca11-4380-ac1d-7d44658d0572",
+      "status": "completed",
+      "outcome": "succeeded",
+      "declaredGreen": true,
+      "declaredSummary": "Implemented the static TODO list app at the repo root: index.html, styles.css, src/todos.js (pure logic), src/app.js (DOM + localStorage persistence), unit tests via node --test (npm test, 9/9 pass), README.md, all data-testid hooks present, responsive and keyboard-usable. Verified static serving of / returns 200 and both JS modules parse. One commit (b157d3d), clean tree.",
+      "loopIterationsUsed": 1,
+      "loopIterationsAllowed": 5,
+      "startedAt": "2026-12-15T00:19:12.426Z",
+      "completedAt": "2026-12-15T00:26:13.177Z",
+      "wallClockSeconds": 420.8,
+      "nodeSeconds": 409.5,
+      "modelSeconds": 403.3,
+      "toolSeconds": 3.6,
+      "modelCalls": 11,
+      "modelsSeenInAgentLog": {
+        "strata/inkling-2-mini-sq-20": 11
+      },
+      "contextFilesLoaded": [
+        "~\\AGENTS.md"
+      ],
+      "toolsOffered": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "structured_output"
+      ],
+      "tokens": {
+        "promptTotal": 145850,
+        "promptFresh": 12128,
+        "cacheRead": 133722,
+        "cacheWrite": 0,
+        "output": 8675,
+        "thinkingWithinOutput": 746,
+        "averagePromptPerCall": 13259,
+        "firstPrompt": 8470,
+        "largestPrompt": 18109
+      },
+      "outputTokensPerSecond": 21.5,
+      "costUsd": 0,
+      "costSource": "provider",
+      "toolCalls": {
+        "total": 11,
+        "failed": 1,
+        "byTool": {
+          "bash": 10,
+          "structured_output": 1
+        }
+      },
+      "code": {
+        "branch": "build/inkling-2-mini",
+        "commits": [
+          {
+            "sha": "b157d3d",
+            "subject": "Add TODO list web app"
+          }
+        ],
+        "files": [
+          "README.md",
+          "index.html",
+          "package.json",
+          "src/app.js",
+          "src/todos.js",
+          "styles.css",
+          "test/todos.test.js"
+        ],
+        "fileCount": 7,
+        "nonBlankLines": {
+          "js": 177,
+          "css": 135,
+          "html": 32,
+          "tests": 67,
+          "docs": 19,
+          "other": 10,
+          "appTotal": 344
+        },
+        "shippedBytes": 10554,
+        "dependencies": 0,
+        "testScript": "node --test",
+        "externalUrlsInShippedCode": [],
+        "testIdsPresent": 13,
+        "testIdsRequired": 13,
+        "buildsMarkupFromStrings": false
+      },
+      "unitTests": {
+        "exitCode": 0,
+        "tests": 9,
+        "passed": 9,
+        "failed": 0
+      },
+      "acceptance": {
+        "passed": 48,
+        "total": 49,
+        "byArea": {
+          "Load": {
+            "passed": 4,
+            "total": 4
+          },
+          "Empty state": {
+            "passed": 3,
+            "total": 3
+          },
+          "Add": {
+            "passed": 7,
+            "total": 7
+          },
+          "Toggle": {
+            "passed": 4,
+            "total": 4
+          },
+          "Edit": {
+            "passed": 6,
+            "total": 6
+          },
+          "Delete": {
+            "passed": 1,
+            "total": 1
+          },
+          "Filter": {
+            "passed": 6,
+            "total": 6
+          },
+          "Counter": {
+            "passed": 4,
+            "total": 4
+          },
+          "Clear completed": {
+            "passed": 3,
+            "total": 3
+          },
+          "Persistence": {
+            "passed": 3,
+            "total": 3
+          },
+          "Keyboard": {
+            "passed": 4,
+            "total": 4
+          },
+          "Layout": {
+            "passed": 2,
+            "total": 2
+          },
+          "Accessibility": {
+            "passed": 1,
+            "total": 2
+          }
+        },
+        "failures": [
+          {
+            "check": "Accessibility: axe-core finds no violations (empty and populated)",
+            "error": "violations: expected [], got [\"populated: color-contrast (serious, 1 nodes)\"]"
+          }
+        ],
+        "axeViolations": [
+          {
+            "state": "populated",
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    "haiku": {
+      "label": "Claude Haiku 5.5",
+      "route": "Anthropic API → Claude Code CLI → Archon",
+      "provider": "claude",
+      "modelRequested": "claude-haiku-5-5",
+      "tier": "large",
+      "runId": "8fc2c26e-4990-4f65-8946-ad1674d15454",
+      "status": "completed",
+      "outcome": "succeeded",
+      "declaredGreen": true,
+      "declaredSummary": "Built the static TODO app at the repository root: index.html, styles.css, app.js, src/todos.js (pure logic), src/storage.js (localStorage load/save with corrupt-data handling), node:test suites under test/ (npm test: 18/18 pass), and README.md recording the choices made where the work order was silent. All behaviours and the data-testid contract are implemented. Verified in headless Chrome against a static server: 30/30 scenario checks pass, with no console errors. Work is committed in three commits (31f03af, e310696, e971901); the tree is clean. The commit trailer follows the run's \"no AI attribution\" rule, not the harness reminder's Co-Authored-By line; flagged in the report for the user to decide. Handoff is in artifacts implementation.md.",
+      "loopIterationsUsed": 1,
+      "loopIterationsAllowed": 5,
+      "startedAt": "2026-12-15T00:20:36.827Z",
+      "completedAt": "2026-12-15T00:24:29.440Z",
+      "wallClockSeconds": 232.6,
+      "nodeSeconds": 209.9,
+      "modelSeconds": 164.6,
+      "toolSeconds": 42.3,
+      "modelCalls": 24,
+      "modelsSeenInAgentLog": {
+        "claude-haiku-5-5": 24
+      },
+      "contextFilesLoaded": [],
+      "toolsOffered": null,
+      "tokens": {
+        "promptTotal": 1536206,
+        "promptFresh": 9596,
+        "cacheRead": 1472245,
+        "cacheWrite": 54365,
+        "output": 37108,
+        "thinkingWithinOutput": 14641,
+        "averagePromptPerCall": 64009,
+        "firstPrompt": 36491,
+        "largestPrompt": 79686
+      },
+      "outputTokensPerSecond": 225.4,
+      "costUsd": 0.04510905000000001,
+      "costSource": "provider",
+      "toolCalls": {
+        "total": 34,
+        "failed": 0,
+        "byTool": {
+          "Bash": 11,
+          "Write": 11,
+          "Edit": 7,
+          "PowerShell": 1,
+          "Read": 3,
+          "StructuredOutput": 1
+        }
+      },
+      "code": {
+        "branch": "build/haiku-5-5",
+        "commits": [
+          {
+            "sha": "1947de8",
+            "subject": "Add todo logic, storage and unit tests"
+          },
+          {
+            "sha": "eb4de3c",
+            "subject": "Add the todo page: markup, styling and DOM wiring"
+          },
+          {
+            "sha": "6c3fdd3",
+            "subject": "Document the todo app and the choices made where the brief was silent"
+          }
+        ],
+        "files": [
+          "README.md",
+          "app.js",
+          "index.html",
+          "package.json",
+          "src/storage.js",
+          "src/todos.js",
+          "styles.css",
+          "test/storage.test.js",
+          "test/todos.test.js"
+        ],
+        "fileCount": 9,
+        "nonBlankLines": {
+          "js": 270,
+          "css": 196,
+          "html": 42,
+          "tests": 128,
+          "docs": 65,
+          "other": 10,
+          "appTotal": 508
+        },
+        "shippedBytes": 14393,
+        "dependencies": 0,
+        "testScript": "node --test test/todos.test.js test/storage.test.js",
+        "externalUrlsInShippedCode": [],
+        "testIdsPresent": 13,
+        "testIdsRequired": 13,
+        "buildsMarkupFromStrings": false
+      },
+      "unitTests": {
+        "exitCode": 0,
+        "tests": 18,
+        "passed": 18,
+        "failed": 0
+      },
+      "acceptance": {
+        "passed": 49,
+        "total": 49,
+        "byArea": {
+          "Load": {
+            "passed": 4,
+            "total": 4
+          },
+          "Empty state": {
+            "passed": 3,
+            "total": 3
+          },
+          "Add": {
+            "passed": 7,
+            "total": 7
+          },
+          "Toggle": {
+            "passed": 4,
+            "total": 4
+          },
+          "Edit": {
+            "passed": 6,
+            "total": 6
+          },
+          "Delete": {
+            "passed": 1,
+            "total": 1
+          },
+          "Filter": {
+            "passed": 6,
+            "total": 6
+          },
+          "Counter": {
+            "passed": 4,
+            "total": 4
+          },
+          "Clear completed": {
+            "passed": 3,
+            "total": 3
+          },
+          "Persistence": {
+            "passed": 3,
+            "total": 3
+          },
+          "Keyboard": {
+            "passed": 4,
+            "total": 4
+          },
+          "Layout": {
+            "passed": 2,
+            "total": 2
+          },
+          "Accessibility": {
+            "passed": 2,
+            "total": 2
+          }
+        },
+        "failures": [],
+        "axeViolations": []
+      }
+    }
+  }
+}
