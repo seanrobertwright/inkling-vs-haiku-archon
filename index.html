@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Todo List</title>
+    <!-- Empty data URI so browsers do not request /favicon.ico, which would 404. -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>Todos</h1>
+      <section class="card">
+        <form class="new-todo" autocomplete="off">
+          <input
+            data-testid="new-todo"
+            data-focus-key="new-todo"
+            type="text"
+            name="new-todo"
+            class="new-todo-input"
+            aria-label="New todo"
+            placeholder="What needs to be done?"
+            autofocus
+          />
+        </form>
+
+        <div id="body" class="body"></div>
+
+        <footer class="footer">
+          <span data-testid="items-left" class="items-left" aria-live="polite">0 items left</span>
+          <div class="filters" role="group" aria-label="Filter todos">
+            <button type="button" data-testid="filter-all" aria-pressed="true">All</button>
+            <button type="button" data-testid="filter-active" aria-pressed="false">Active</button>
+            <button type="button" data-testid="filter-completed" aria-pressed="false">Completed</button>
+          </div>
+          <button type="button" data-testid="clear-completed" class="clear-completed" hidden>
+            Clear completed
+          </button>
+        </footer>
+      </section>
+    </main>
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>
