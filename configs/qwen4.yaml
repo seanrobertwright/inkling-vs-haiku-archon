@@ -1,0 +1,23 @@
+# Archon config layer: the whole run uses Qwen4-35B-A3B (Compact build), served locally
+# by Strata, through the Pi provider, and no other model.
+# Load with: archon workflow run ... --config configs/qwen4.yaml
+#
+# - The default assistant, its default model and every tier resolve to the one model.
+# - enableExtensions: false skips Pi extension discovery, so no installed extension
+#   (a subagent runner, for example) can call a different model.
+assistant: pi
+assistants:
+  pi:
+    model: strata/qwen4-35b-a3b-compact
+    enableExtensions: false
+    interactive: false
+tiers:
+  small:
+    provider: pi
+    model: strata/qwen4-35b-a3b-compact
+  medium:
+    provider: pi
+    model: strata/qwen4-35b-a3b-compact
+  large:
+    provider: pi
+    model: strata/qwen4-35b-a3b-compact

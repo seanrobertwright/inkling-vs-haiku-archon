@@ -4,6 +4,7 @@
 // Usage: node harness/report.mjs      (run from the repository root)
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { mmss, n, pct, ratio, reportTables } from './report-tables.mjs';
 
 const repoRoot = process.cwd();
 const json = async (...parts) => JSON.parse(await readFile(path.join(repoRoot, ...parts), 'utf8'));
@@ -11,15 +12,7 @@ const metrics = await json('report', 'metrics.json');
 const manifest = await json('runs.json');
 const { inkling: ink, haiku: hai } = metrics.runs;
 
-const n = (value) => value.toLocaleString('en-US');
-const mmss = (seconds) => `${Math.floor(seconds / 60)}m ${String(Math.round(seconds % 60)).padStart(2, '0')}s`;
-const usd = (value) => (value === 0 ? '$0.00' : `$${value.toFixed(value < 1 ? 3 : 2)}`);
-const ratio = (a, b) => (a / b).toFixed(1);
-const pct = (part, whole) => `${Math.round((part / whole) * 100)}%`;
-const tools = (run) => Object.entries(run.toolCalls.byTool).sort((a, b) => b[1] - a[1]).map(([name, count]) => `${name} ${count}`).join(', ');
-const areas = Object.keys(ink.acceptance.byArea);
-const row = (label, a, b) => `| ${label} | ${a} | ${b} |`;
-const table = (rows) => [`| | ${ink.label} | ${hai.label} |`, '|---|---|---|', ...rows].join('\n');
+const tables = reportTables(ink, hai);
 const failure = ink.acceptance.failures[0];
 const contrast = ink.acceptance.axeViolations?.[0];
 
@@ -41,14 +34,7 @@ check, at no API cost.
 
 ## Headline numbers
 
-${table([
-  row('Held-out acceptance checks passed', `**${ink.acceptance.passed} / ${ink.acceptance.total}**`, `**${hai.acceptance.passed} / ${hai.acceptance.total}**`),
-  row('Wall-clock time for the run', `**${mmss(ink.wallClockSeconds)}**`, `**${mmss(hai.wallClockSeconds)}**`),
-  row('API cost', `**${usd(ink.costUsd)}** (local; electricity not measured)`, `**${usd(hai.costUsd)}** (as reported by Claude Code)`),
-  row('Output speed', `${ink.outputTokensPerSecond} tokens/s`, `${hai.outputTokensPerSecond} tokens/s`),
-  row('Sessions used (of ' + ink.loopIterationsAllowed + ' allowed)', ink.loopIterationsUsed, hai.loopIterationsUsed),
-  row('Its own unit tests', `${ink.unitTests.passed} / ${ink.unitTests.tests} pass`, `${hai.unitTests.passed} / ${hai.unitTests.tests} pass`),
-])}
+${tables.headline}
 
 ## Home screens
 
@@ -72,13 +58,7 @@ The acceptance suite ([\`harness/acceptance.mjs\`](../harness/acceptance.mjs)) w
 out: neither model saw it. It drives each app in a real browser through the
 \`data-testid\` hooks the work order specifies.
 
-${table([
-  ...areas.map((area) => row(area, `${ink.acceptance.byArea[area].passed} / ${ink.acceptance.byArea[area].total}`, `${hai.acceptance.byArea[area].passed} / ${hai.acceptance.byArea[area].total}`)),
-  row('**Total**', `**${ink.acceptance.passed} / ${ink.acceptance.total}**`, `**${hai.acceptance.passed} / ${hai.acceptance.total}**`),
-  row('axe-core accessibility violations', ink.acceptance.axeViolations.length, hai.acceptance.axeViolations.length),
-  row('Required `data-testid` hooks present', `${ink.code.testIdsPresent} / ${ink.code.testIdsRequired}`, `${hai.code.testIdsPresent} / ${hai.code.testIdsRequired}`),
-  row('Run declared itself green', ink.declaredGreen ? 'yes' : 'no', hai.declaredGreen ? 'yes' : 'no'),
-])}
+${tables.correctness}
 
 ${ink.label}'s one miss: \`${failure.check}\`. ${contrast ? `axe-core reports a \`${contrast.id}\` violation (${contrast.impact}) on ${contrast.nodes} element: the dimmed text of a completed todo is too faint against its background.` : ''}
 Every functional behaviour in the work order (add, toggle, edit, delete, filter,
@@ -87,13 +67,7 @@ counter, clear completed, persistence, corrupt-data recovery, keyboard use and t
 
 ## Speed
 
-${table([
-  row('Wall clock, launch to finish', mmss(ink.wallClockSeconds), mmss(hai.wallClockSeconds)),
-  row('Time inside the workflow node', mmss(ink.nodeSeconds), mmss(hai.nodeSeconds)),
-  row('Time waiting on the model', `${n(ink.modelSeconds)} s (${pct(ink.modelSeconds, ink.nodeSeconds)} of the node)`, `${n(hai.modelSeconds)} s (${pct(hai.modelSeconds, hai.nodeSeconds)} of the node)`),
-  row('Time running tools', `${n(ink.toolSeconds)} s`, `${n(hai.toolSeconds)} s`),
-  row('Output speed (output tokens ÷ model time)', `${ink.outputTokensPerSecond} tokens/s`, `${hai.outputTokensPerSecond} tokens/s`),
-])}
+${tables.speed}
 
 ${hai.label} generated text about ${ratio(hai.outputTokensPerSecond, ink.outputTokensPerSecond)}× faster, but
 its run was only ${ratio(ink.wallClockSeconds, hai.wallClockSeconds)}× quicker overall, because it also wrote
@@ -101,21 +75,7 @@ ${ratio(hai.tokens.output, ink.tokens.output)}× as many tokens and spent ${n(ha
 
 ## Effort and tokens
 
-${table([
-  row('Model calls', ink.modelCalls, hai.modelCalls),
-  row('Tool calls', `${ink.toolCalls.total} (${ink.toolCalls.failed} failed)`, `${hai.toolCalls.total} (${hai.toolCalls.failed} failed)`),
-  row('Tools used', tools(ink), tools(hai)),
-  ...(ink.toolsOffered ? [row('Tools the harness offered', ink.toolsOffered.join(', '), 'Claude Code\'s built-in set')] : []),
-  row('Prompt tokens, all calls', n(ink.tokens.promptTotal), n(hai.tokens.promptTotal)),
-  row('of which read from cache', n(ink.tokens.cacheRead), n(hai.tokens.cacheRead)),
-  row('of which written to cache', n(ink.tokens.cacheWrite), n(hai.tokens.cacheWrite)),
-  row('of which uncached', n(ink.tokens.promptFresh), n(hai.tokens.promptFresh)),
-  row('Size of the first prompt', n(ink.tokens.firstPrompt), n(hai.tokens.firstPrompt)),
-  row('Largest prompt', n(ink.tokens.largestPrompt), n(hai.tokens.largestPrompt)),
-  row('Output tokens', n(ink.tokens.output), n(hai.tokens.output)),
-  row('of which reasoning', n(ink.tokens.thinkingWithinOutput), n(hai.tokens.thinkingWithinOutput)),
-  row('API cost', usd(ink.costUsd), usd(hai.costUsd)),
-])}
+${tables.tokens}
 
 The first prompt is the fixed overhead each harness sends before any work: its system
 prompt, its tool definitions and the work order. Claude Code's is about
@@ -124,17 +84,7 @@ those explain most of its ${ratio(hai.tokens.promptTotal, ink.tokens.promptTotal
 
 ## What each model wrote
 
-${table([
-  row('Commits', ink.code.commits.length, hai.code.commits.length),
-  row('Files', ink.code.fileCount, hai.code.fileCount),
-  row('App code, non-blank lines (JS + CSS + HTML)', `${ink.code.nonBlankLines.appTotal} (${ink.code.nonBlankLines.js} + ${ink.code.nonBlankLines.css} + ${ink.code.nonBlankLines.html})`, `${hai.code.nonBlankLines.appTotal} (${hai.code.nonBlankLines.js} + ${hai.code.nonBlankLines.css} + ${hai.code.nonBlankLines.html})`),
-  row('Test code, non-blank lines', ink.code.nonBlankLines.tests, hai.code.nonBlankLines.tests),
-  row('README, non-blank lines', ink.code.nonBlankLines.docs, hai.code.nonBlankLines.docs),
-  row('Bytes shipped to the browser', n(ink.code.shippedBytes), n(hai.code.shippedBytes)),
-  row('Dependencies', ink.code.dependencies, hai.code.dependencies),
-  row('URLs to other hosts in shipped code', ink.code.externalUrlsInShippedCode.length, hai.code.externalUrlsInShippedCode.length),
-  row('Unit tests', `${ink.unitTests.tests}, all pass`, `${hai.unitTests.tests}, all pass`),
-])}
+${tables.code}
 
 How each one checked its own work before declaring it done, from its own report
 ([Inkling](../logs/inkling/implementation.md), [Haiku](../logs/haiku/implementation.md)):

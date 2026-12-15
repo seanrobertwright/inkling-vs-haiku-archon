@@ -1,0 +1,27 @@
+$ npm test   (exit 0, 572 ms)
+
+> test
+> node --test
+
+✔ add: appends to the end, trims text, starts active (1.2735ms)
+✔ add: empty or whitespace-only input adds nothing (0.1011ms)
+✔ add: markup in the text is kept as literal characters (0.1251ms)
+✔ toggle: flips completed without disturbing order or other todos (0.1812ms)
+✔ toggle: unknown id changes nothing (0.1259ms)
+✔ edit: replaces the text, trimmed (0.1537ms)
+✔ edit: saving empty or whitespace text deletes the todo (0.1349ms)
+✔ delete: removes the todo by id, keeps the rest in order (0.1194ms)
+✔ filter: active, completed and all select the right todos in order (0.1828ms)
+✔ clear completed: removes completed todos, keeps active ones in order (0.213ms)
+✔ counter: counts only active todos (0.1313ms)
+✔ counter: exact wording for zero, one and many items (0.0916ms)
+✔ persistence: serialize/parse round-trips text and completed state (0.1702ms)
+✔ persistence: missing or corrupt saved data yields an empty list (0.1121ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 112.5291

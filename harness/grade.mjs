@@ -2,7 +2,7 @@
 // folder, runs the app's own unit tests, the held-out acceptance suite and the
 // screenshot capture. The same steps, in the same order, for each model.
 //
-// Usage: node harness/grade.mjs      (run from the repository root)
+// Usage: node harness/grade.mjs [comparison-folder]      (run from the repository root)
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -11,8 +11,10 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = process.cwd();
-const manifest = JSON.parse(await readFile(path.join(repoRoot, 'runs.json'), 'utf8'));
-const out = (...parts) => path.join(repoRoot, 'report', ...parts);
+// The comparison's own folder: runs.json, logs/ and report/ live there. Default: the root.
+const base = path.resolve(repoRoot, process.argv[2] ?? '.');
+const manifest = JSON.parse(await readFile(path.join(base, 'runs.json'), 'utf8'));
+const out = (...parts) => path.join(base, 'report', ...parts);
 for (const dir of ['acceptance', 'unit-tests', path.join('screenshots', 'full')]) await mkdir(out(dir), { recursive: true });
 
 for (const [name, run] of Object.entries(manifest.runs)) {

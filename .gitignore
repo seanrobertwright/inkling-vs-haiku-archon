@@ -1,3 +1,5 @@
 node_modules/
-# Unsanitised captures; the cleaned copies live in logs/strata/.
-logs/raw/
+# Unsanitised captures; the cleaned copies live in each comparison's logs/strata/.
+**/logs/raw/
+# Local checkouts of the build branches, one folder per implementation.
+/apps/

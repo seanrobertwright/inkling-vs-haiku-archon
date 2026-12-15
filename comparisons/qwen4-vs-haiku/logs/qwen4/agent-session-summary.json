@@ -1,0 +1,410 @@
+{
+  "source": "Pi session log (summary only)",
+  "sessionId": "01a277ab",
+  "modelsSeen": {
+    "strata/qwen4-35b-a3b-compact": 21
+  },
+  "modelChanges": [
+    "strata/qwen4-35b-a3b-compact"
+  ],
+  "thinkingLevel": "medium",
+  "contextFilesInSystemPrompt": [
+    "~\\AGENTS.md"
+  ],
+  "toolsOffered": [
+    "read",
+    "bash",
+    "edit",
+    "write",
+    "structured_output"
+  ],
+  "calls": [
+    {
+      "at": "2026-12-15T03:10:47.800Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-4c119f374fdc47a8b50c7b3d",
+      "durationMs": 181067,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash",
+        "bash"
+      ],
+      "usage": {
+        "input": 7927,
+        "output": 212,
+        "thinking": 15,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:27:07.895Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-723dc6bf59e744eda7f9c0a4",
+      "durationMs": 979791,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 203,
+        "output": 12396,
+        "thinking": 12305,
+        "cacheRead": 8138,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:29:02.605Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-70f4124deb154f909dda6c25",
+      "durationMs": 114014,
+      "stopReason": "toolUse",
+      "tools": [
+        "write",
+        "write"
+      ],
+      "usage": {
+        "input": 12605,
+        "output": 2300,
+        "thinking": 139,
+        "cacheRead": 8337,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:29:33.352Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-00302ec2e29d41fe9b4da725",
+      "durationMs": 30739,
+      "stopReason": "toolUse",
+      "tools": [
+        "edit"
+      ],
+      "usage": {
+        "input": 117,
+        "output": 459,
+        "thinking": 239,
+        "cacheRead": 23241,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:31:11.058Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-f5c75833c14542f5840004d4",
+      "durationMs": 97697,
+      "stopReason": "toolUse",
+      "tools": [
+        "write",
+        "write"
+      ],
+      "usage": {
+        "input": 67,
+        "output": 1915,
+        "thinking": 23,
+        "cacheRead": 23816,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:32:19.219Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-045b6475d01147f6a892558e",
+      "durationMs": 68152,
+      "stopReason": "toolUse",
+      "tools": [
+        "edit",
+        "edit"
+      ],
+      "usage": {
+        "input": 114,
+        "output": 1201,
+        "thinking": 707,
+        "cacheRead": 25797,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:34:29.753Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-48e557e3246e4803ae3e256e",
+      "durationMs": 130526,
+      "stopReason": "toolUse",
+      "tools": [
+        "write",
+        "write"
+      ],
+      "usage": {
+        "input": 1331,
+        "output": 2423,
+        "thinking": 780,
+        "cacheRead": 25907,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:34:38.781Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-2e511bf643dd4c6f9592c4c6",
+      "durationMs": 9022,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 117,
+        "output": 186,
+        "thinking": 103,
+        "cacheRead": 29660,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:35:43.382Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-a2485c0844bc4ecca7331359",
+      "durationMs": 63725,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash",
+        "bash"
+      ],
+      "usage": {
+        "input": 373,
+        "output": 851,
+        "thinking": 416,
+        "cacheRead": 29962,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:42:44.833Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-b66002ce408348f79089e8fe",
+      "durationMs": 419849,
+      "stopReason": "toolUse",
+      "tools": [
+        "write"
+      ],
+      "usage": {
+        "input": 72,
+        "output": 6683,
+        "thinking": 3537,
+        "cacheRead": 31185,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:43:20.011Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-87687389ec424e629a197443",
+      "durationMs": 35172,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 32,
+        "output": 555,
+        "thinking": 364,
+        "cacheRead": 37939,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:46:23.194Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-9e9960934f3a488d90fcb126",
+      "durationMs": 170124,
+      "stopReason": "toolUse",
+      "tools": [
+        "write",
+        "edit",
+        "edit",
+        "edit"
+      ],
+      "usage": {
+        "input": 305,
+        "output": 2594,
+        "thinking": 1840,
+        "cacheRead": 38525,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:46:35.275Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-67602d0d5a374184a4854f8c",
+      "durationMs": 12057,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 184,
+        "output": 318,
+        "thinking": 127,
+        "cacheRead": 41423,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:47:22.385Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-f6005e1131a24be4824aca08",
+      "durationMs": 34246,
+      "stopReason": "toolUse",
+      "tools": [
+        "read"
+      ],
+      "usage": {
+        "input": 293,
+        "output": 492,
+        "thinking": 396,
+        "cacheRead": 41924,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:48:48.186Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-d1d4eab467e247d98e6165ef",
+      "durationMs": 85791,
+      "stopReason": "toolUse",
+      "tools": [
+        "write"
+      ],
+      "usage": {
+        "input": 1336,
+        "output": 1241,
+        "thinking": 307,
+        "cacheRead": 42708,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:49:06.490Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-be9561d67a1b4bfa937f687e",
+      "durationMs": 18298,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 61,
+        "output": 310,
+        "thinking": 89,
+        "cacheRead": 45284,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:49:28.658Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-82cb2a5cf8d64c66af9e26a3",
+      "durationMs": 21641,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 445,
+        "output": 224,
+        "thinking": 113,
+        "cacheRead": 45654,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:50:49.684Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-d4ac6d266daf4f0fb8c943c5",
+      "durationMs": 80072,
+      "stopReason": "toolUse",
+      "tools": [
+        "write"
+      ],
+      "usage": {
+        "input": 78,
+        "output": 1192,
+        "thinking": 83,
+        "cacheRead": 46322,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:51:09.994Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-945ac3ddedb945a68585ae08",
+      "durationMs": 20304,
+      "stopReason": "toolUse",
+      "tools": [
+        "bash"
+      ],
+      "usage": {
+        "input": 85,
+        "output": 323,
+        "thinking": 214,
+        "cacheRead": 47591,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:51:43.920Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-7414aca65ec34bffa4083574",
+      "durationMs": 33731,
+      "stopReason": "toolUse",
+      "tools": [
+        "structured_output"
+      ],
+      "usage": {
+        "input": 141,
+        "output": 410,
+        "thinking": 118,
+        "cacheRead": 47998,
+        "cacheWrite": 0
+      }
+    },
+    {
+      "at": "2026-12-15T03:51:53.028Z",
+      "provider": "strata",
+      "model": "qwen4-35b-a3b-compact",
+      "responseId": "chatcmpl-6d8f4271a57c42f7b0a9eece",
+      "durationMs": 9101,
+      "stopReason": "toolUse",
+      "tools": [
+        "structured_output"
+      ],
+      "usage": {
+        "input": 690,
+        "output": 280,
+        "thinking": 20,
+        "cacheRead": 48135,
+        "cacheWrite": 0
+      }
+    }
+  ]
+}

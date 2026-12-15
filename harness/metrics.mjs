@@ -1,13 +1,15 @@
 // Builds report/metrics.json from what is in the repository: the gathered logs
 // (logs/), the grading output (report/) and the two build branches.
 //
-// Usage: node harness/metrics.mjs      (run from the repository root)
+// Usage: node harness/metrics.mjs [comparison-folder]      (run from the repository root)
 import { execFileSync } from 'node:child_process';
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const repoRoot = process.cwd();
-const read = (...parts) => readFile(path.join(repoRoot, ...parts), 'utf8');
+// The comparison's own folder: runs.json, logs/ and report/ live there. Default: the root.
+const base = path.resolve(repoRoot, process.argv[2] ?? '.');
+const read = (...parts) => readFile(path.join(base, ...parts), 'utf8');
 const json = async (...parts) => JSON.parse(await read(...parts));
 const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const sum = (values) => values.reduce((a, b) => a + b, 0);
@@ -159,5 +161,5 @@ const metrics = { generatedFrom: 'logs/, report/ and the build branches', workfl
 for (const [name, run] of Object.entries(manifest.runs)) {
   metrics.runs[name] = { ...(await runMetrics(name, run)), code: codeMetrics(run), ...(await gradeMetrics(name)) };
 }
-await writeFile(path.join(repoRoot, 'report', 'metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
+await writeFile(path.join(base, 'report', 'metrics.json'), JSON.stringify(metrics, null, 2) + '\n');
 console.log(JSON.stringify(metrics, (k, v) => (k === 'declaredSummary' || k === 'files' ? undefined : v), 1));

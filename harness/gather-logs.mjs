@@ -4,14 +4,16 @@
 // This is the only script that reads outside the repository. It needs the machine the
 // runs happened on. Everything in metrics.mjs works from what this writes.
 //
-// Usage: node harness/gather-logs.mjs      (run from the repository root)
+// Usage: node harness/gather-logs.mjs [comparison-folder]      (run from the repository root)
 import { execFileSync } from 'node:child_process';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 
 const repoRoot = process.cwd();
-const manifest = JSON.parse(await readFile(path.join(repoRoot, 'runs.json'), 'utf8'));
+// The comparison's own folder: runs.json, logs/ and report/ live there. Default: the root.
+const base = path.resolve(repoRoot, process.argv[2] ?? '.');
+const manifest = JSON.parse(await readFile(path.join(base, 'runs.json'), 'utf8'));
 
 const git = (...args) => execFileSync('git', args, { cwd: repoRoot, encoding: 'utf8' }).trim();
 const remote = git('remote', 'get-url', 'origin').replace(/\.git$/, '');
@@ -77,7 +79,7 @@ const jsonl = (text) => text.split('\n').filter(Boolean).flatMap((line) => {
 
 // ---- Per-run evidence ---------------------------------------------------------------
 async function gatherRun(name, run) {
-  const dir = path.join(repoRoot, 'logs', name);
+  const dir = path.join(base, 'logs', name);
   const transcriptText = await readFile(path.join(workspace, 'logs', `${run.runId}.jsonl`), 'utf8');
   await put(dir, 'transcript.jsonl', transcriptText);
   await put(dir, 'run.json', JSON.stringify(prune(archonJson('workflow', 'get', run.runId, '--verbose')), null, 2) + '\n');
@@ -194,7 +196,7 @@ function count(values) {
 for (const [name, run] of Object.entries(manifest.runs)) await gatherRun(name, run);
 
 for (const attempt of manifest.earlierAttempts) {
-  const dir = path.join(repoRoot, 'logs', 'earlier-attempts');
+  const dir = path.join(base, 'logs', 'earlier-attempts');
   await put(dir, `${attempt.runId}.run.json`, JSON.stringify(prune(archonJson('workflow', 'get', attempt.runId, '--verbose')), null, 2) + '\n');
   const transcript = await readFile(path.join(workspace, 'logs', `${attempt.runId}.jsonl`), 'utf8').catch(() => null);
   if (transcript) await put(dir, `${attempt.runId}.transcript.jsonl`, transcript);
@@ -202,7 +204,7 @@ for (const attempt of manifest.earlierAttempts) {
 
 // Strata's own counters, captured before the first launch and after the Inkling run.
 for (const when of ['before', 'after']) {
-  const text = await readFile(path.join(repoRoot, 'logs', 'raw', `strata-status-${when}.txt`), 'utf8').catch(() => null);
-  if (text !== null) await put(path.join(repoRoot, 'logs', 'strata'), `status-${when}.txt`, text.replace(/^﻿/, ''));
+  const text = await readFile(path.join(base, 'logs', 'raw', `strata-status-${when}.txt`), 'utf8').catch(() => null);
+  if (text !== null) await put(path.join(base, 'logs', 'strata'), `status-${when}.txt`, text.replace(/^﻿/, ''));
 }
 console.log('logs written to logs/');

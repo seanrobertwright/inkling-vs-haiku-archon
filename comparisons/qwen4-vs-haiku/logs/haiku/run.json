@@ -1,0 +1,338 @@
+{
+  "origin": {},
+  "id": "f2dce2e9-3875-455e-bfa6-37b726c18603",
+  "workflow_name": "archon-implement",
+  "conversation_id": null,
+  "codebase_id": "eda6b8dd-0842-4094-a9bc-81a3dadaaaf3",
+  "current_step_index": null,
+  "status": "completed",
+  "outcome": "succeeded",
+  "user_message": "",
+  "metadata": {
+    "inputs": {
+      "ci": "forge",
+      "work": "# Work order: a simple TODO app\n\n## Problem\n\nThis repository is empty. It needs a small, self-contained TODO list web app that a\nperson can open in a browser and use to keep track of tasks.\n\n## Why it matters, and why now\n\nThis app is a reference build. It is used to judge how well a coding agent can deliver\na small product from a written work order with nobody watching. Once you declare the\nwork done, the app is graded by an automated browser suite that drives it through the\n`data-testid` hooks listed below, and a person looks at the home screen. Nobody is\navailable to answer questions during the build, so make a reasonable choice wherever\nthis work order is silent and record it in the README.\n\n## Desired outcome\n\nA static web app at the repository root.\n\n### Technology\n\n- Plain HTML, CSS and JavaScript (ES modules). No framework and no build step.\n- No runtime or development dependencies: nothing to install.\n- No network requests: no CDN scripts, fonts, or images from other hosts.\n- The app must work when the repository root is served by any static file server and\n  the browser loads `/` (which serves `index.html`).\n\n### Behaviour\n\n1. **Add.** Typing in the new-todo input and pressing Enter adds a todo to the end of\n   the list and clears the input. Leading and trailing whitespace is trimmed. Empty or\n   whitespace-only input adds nothing.\n2. **Toggle.** Each todo has a checkbox that marks it completed or active. Completed\n   todos look clearly different (for example struck through and dimmed).\n3. **Edit.** Double-clicking a todo's text switches it to an edit input containing the\n   current text. Enter saves the trimmed text. Saving empty text deletes the todo.\n   Escape cancels and keeps the old text.\n4. **Delete.** Each todo has a delete button that removes it.\n5. **Filter.** Three filter controls, All, Active and Completed, choose which todos\n   are shown. All is selected on load.\n6. **Counter.** A counter shows how many todos are still active, with exactly this\n   wording: `0 items left`, `1 item left`, `2 items left`.\n7. **Clear completed.** A button removes every completed todo. It is not visible when\n   no todo is completed.\n8. **Persistence.** Todos, with their text and completed state, survive a page reload.\n   Use `localStorage`. The selected filter does not need to persist.\n9. **Empty state.** When there are no todos at all, a short friendly message is shown\n   in place of the list.\n\n### Home screen\n\n- A page title and heading, and a layout that looks finished: deliberate spacing,\n  typography and colour, not browser defaults.\n- Usable from 360px wide up to desktop widths without horizontal scrolling.\n- Fully usable with the keyboard. Every control has an accessible name.\n\n### DOM contract\n\nThe grading suite finds elements only by these `data-testid` values, so they must be\npresent exactly as written.\n\n| `data-testid` | Element |\n|---|---|\n| `new-todo` | The text input for a new todo |\n| `todo-list` | The container that holds the todo items |\n| `todo-item` | The root element of each todo. It carries `data-completed=\"true\"` or `data-completed=\"false\"` |\n| `todo-toggle` | The checkbox inside a todo item |\n| `todo-label` | The element inside a todo item that shows its text |\n| `todo-edit` | The text input inside a todo item, present only while that todo is being edited |\n| `todo-delete` | The delete button inside a todo item |\n| `filter-all`, `filter-active`, `filter-completed` | The three filter controls. The selected one has `aria-pressed=\"true\"`, the others `aria-pressed=\"false\"` |\n| `items-left` | The element whose text is the counter |\n| `clear-completed` | The clear-completed button |\n| `empty-state` | The empty-state message, present only when there are no todos |\n\n### Code shape\n\n- Keep the todo logic (add, toggle, edit, delete, filter, clear completed, count) in\n  pure functions in their own module, separate from the DOM code.\n- Unit-test that module with Node's built-in test runner. `npm test` must run the\n  tests, with a `package.json` whose test script needs no installed packages.\n- A `README.md` that says what the app is, how to run it, how to test it, and any\n  choices you made where this work order was silent.\n\n## Invariants\n\n- Nothing to install, nothing to build, no network requests.\n- Todo text is always rendered as text. A todo of `<b>hi</b>` shows those literal\n  characters and never becomes markup.\n- Todos stay in the order they were added.\n- Missing or corrupt saved data starts the app with an empty list. It never crashes it.\n\n## Acceptance\n\n- `npm test` exits 0, and the tests cover add, toggle, edit, delete, filter, clear\n  completed and the counter wording.\n- Serving the repository root and loading `/` shows the app with no errors in the\n  browser console.\n- Each numbered behaviour above works through the `data-testid` hooks.\n- All work is committed and the working tree is clean.\n\n## Out of scope\n\nA backend, accounts, sync between devices, drag-to-reorder, due dates, tags, themes\nor a dark-mode switch.\n",
+      "build_lane": "auto",
+      "merge_lane": "auto",
+      "protected_paths": ""
+    },
+    "dispatch": {
+      "pack": "sdlc",
+      "source": "bundled",
+      "base_branch": "main",
+      "pack_workflow": "archon-implement",
+      "inputs_resolved": true,
+      "supplied_inputs": [
+        "work"
+      ]
+    },
+    "run_config": {
+      "keys": [
+        "assistant",
+        "assistants.claude.model",
+        "assistants.claude.settingSources",
+        "tiers.large",
+        "tiers.medium",
+        "tiers.small"
+      ],
+      "source": {
+        "kind": "cli",
+        "label": "haiku.yaml"
+      },
+      "version": 1
+    },
+    "node_counts": {
+      "total": 1,
+      "failed": 0,
+      "skipped": 0,
+      "completed": 1
+    },
+    "result_commit": {
+      "held": true,
+      "commit": "5c432179d58761238350ce939a3658f2dc155fd2"
+    },
+    "model_bindings": {
+      "effective": {
+        "aliases": {
+          "large": {
+            "model": "claude-haiku-5-5",
+            "provider": "claude"
+          },
+          "small": {
+            "model": "claude-haiku-5-5",
+            "provider": "claude"
+          },
+          "medium": {
+            "model": "claude-haiku-5-5",
+            "provider": "claude"
+          }
+        },
+        "defaultProvider": "claude"
+      },
+      "overrides": {}
+    },
+    "owned_worktree": {
+      "envId": "6f800404-b4d0-4065-b123-f55ba11e8679",
+      "creationId": "0c1cf01c-5714-41d7-beed-fb8be779ae8d"
+    },
+    "terminal_graph": {
+      "returns": "implement",
+      "node_ids": [
+        "implement"
+      ]
+    },
+    "total_cost_usd": 0.048219700000000004,
+    "execution_owner": {
+      "pid": 71512,
+      "host": "<host>"
+    },
+    "total_tokens_in": 1498019,
+    "workflow_source": {
+      "root": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\workflow-source\\runs\\f2dce2e9-3875-455e-bfa6-37b726c18603",
+      "digest": "a0222506af0cf85953d41ee6bed0c364fb860c5981acd12c53c4cf3ca3f4b747",
+      "origin": "E:\\Projects\\inkling-vs-haiku-archon",
+      "version": 1,
+      "store_key": "efd09c825030b7ed9d29d424390d198d293bc5f77a9bc1fb9d5671d92a27d460",
+      "byte_count": 3241716,
+      "file_count": 498,
+      "captured_at": "2026-12-15T03:07:19.359Z",
+      "definitions": {
+        "from": "base",
+        "branch": "main",
+        "commit": "effc9c1894164a1c847f2c51c2d3308b6eff1f5d",
+        "remote": "origin",
+        "checkout": "E:\\Projects\\inkling-vs-haiku-archon",
+        "merge_base": "effc9c1894164a1c847f2c51c2d3308b6eff1f5d",
+        "local_files": []
+      },
+      "source_config": {
+        "load_default_commands": true,
+        "load_default_workflows": true
+      }
+    },
+    "ai_configuration": {
+      "version": 1,
+      "assistant": "claude",
+      "assistants": {
+        "pi": {},
+        "agy": {},
+        "codex": {},
+        "claude": {
+          "model": "claude-haiku-5-5"
+        },
+        "copilot": {},
+        "opencode": {}
+      },
+      "baseAiProfile": {
+        "aliases": {
+          "large": {
+            "model": "claude-haiku-5-5",
+            "provider": "claude"
+          },
+          "small": {
+            "model": "claude-haiku-5-5",
+            "provider": "claude"
+          },
+          "medium": {
+            "model": "claude-haiku-5-5",
+            "provider": "claude"
+          }
+        },
+        "defaultProvider": "claude"
+      },
+      "modelOverrides": {}
+    },
+    "total_tokens_out": 35399,
+    "total_cache_read_tokens": 1411180,
+    "total_cache_write_tokens": 77245
+  },
+  "parent_conversation_id": null,
+  "parent_run_id": null,
+  "adopted_from_run_id": null,
+  "started_at": "2026-12-15T03:07:15.592Z",
+  "active_phase_started_at": null,
+  "completed_at": "2026-12-15T03:10:30.249Z",
+  "last_activity_at": "2026-12-15T03:07:27.307Z",
+  "working_path": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\worktrees\\build\\round-2\\haiku-5-5",
+  "output_root": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon",
+  "checkout_baseline": {
+    "kind": "git",
+    "sampledAt": "2026-12-15T03:07:27.324Z",
+    "commit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c",
+    "tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+    "worktree": {
+      "status": "clean"
+    },
+    "cutFromCommit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c"
+  },
+  "item_id": null,
+  "completed_outcome": "succeeded",
+  "files_retired_at": null,
+  "requested_by": null,
+  "transcript_path": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\logs\\f2dce2e9-3875-455e-bfa6-37b726c18603.jsonl",
+  "terminal_record": {
+    "run_id": "f2dce2e9-3875-455e-bfa6-37b726c18603",
+    "status": "completed",
+    "outcome": "succeeded",
+    "completed_outcome": "succeeded",
+    "error": null,
+    "first_failed_node": null,
+    "nodes": [
+      {
+        "node_id": "implement",
+        "state": "completed"
+      }
+    ],
+    "returns": {
+      "availability": "available",
+      "node_id": "implement",
+      "value": {
+        "done": true,
+        "green": true,
+        "summary": "Built the static TODO app at the repository root: index.html, css/styles.css, js/todo.js (pure logic), js/app.js (DOM controller), test/todo.test.js, package.json with \"test\": \"node --test\" and no dependencies, and README.md recording the choices the work order left open. Committed in three commits on build/round-2/haiku-5-5 (c1a9bf1, 6e8d017, 5c43217); the working tree is clean. On that HEAD, npm test passes 14/14 and a 37-check headless Chrome run through the data-testid hooks passes 37/37, with no console errors and no horizontal scroll at 360px. The browser check used playwright-core in a scratch directory outside the repo, not a repo dependency. Nothing was pushed. Handoff is in artifacts implementation.md.",
+        "red_cause": ""
+      }
+    },
+    "artifacts": {
+      "root": "~\\.archon\\workspaces\\<owner>\\inkling-vs-haiku-archon\\artifacts\\runs\\f2dce2e9-3875-455e-bfa6-37b726c18603",
+      "files": [
+        {
+          "path": ".archon/node-outcomes/0db27d60-dd12-4653-a047-5219b476dd97.json",
+          "size": 168
+        },
+        {
+          "path": ".archon/node-outcomes/12bb9e07-8119-4f84-a85d-74b058e6395c.json",
+          "size": 168
+        },
+        {
+          "path": ".archon/typed-artifacts/911888f2-4361-4f94-a886-bb5c5c9ba1c1.json",
+          "size": 94
+        },
+        {
+          "path": ".archon/typed-artifacts/e22c2326-d262-47cc-af1d-4831cfe952f4.json",
+          "size": 94
+        },
+        {
+          "path": "implementation.md",
+          "size": 2279
+        },
+        {
+          "path": "nodes/implement.md",
+          "size": 779,
+          "metadata": {
+            "nodeId": "implement",
+            "outputType": "implementation",
+            "path": "nodes\\implement.md",
+            "runId": "f2dce2e9-3875-455e-bfa6-37b726c18603",
+            "producedAt": "2026-12-15T03:10:29.728Z",
+            "size": 779
+          }
+        },
+        {
+          "path": "nodes/implement.meta.json",
+          "size": 204
+        }
+      ],
+      "limitations": []
+    },
+    "result_commit": {
+      "held": true,
+      "commit": "5c432179d58761238350ce939a3658f2dc155fd2"
+    }
+  },
+  "nodes": [
+    {
+      "nodeId": "implement",
+      "state": "completed",
+      "startedAt": "2026-12-15T03:07:30.088Z",
+      "durationMs": 179028,
+      "output": "{\"done\":true,\"green\":true,\"red_cause\":\"\",\"summary\":\"Built the static TODO app at the repository root: index.html, css/styles.css, js/todo.js (pure logic), js/app.js (DOM controller), test/todo.test.js, package.json with \\\"test\\\": \\\"node --test\\\" and no dependencies, and README.md recording the choices the work order left open. Committed in three commits on build/round-2/haiku-5-5 (c1a9bf1, 6e8d017, 5c43217); the working tree is clean. On that HEAD, npm test passes 14/14 and a 37-check headless Chrome run through the data-testid hooks passes 37/37, with no console errors and no horizontal scroll at 360px. The browser check used playwright-core in a scratch directory outside the repo, not a repo dependency. Nothing was pushed. Handoff is in artifacts implementation.md.\"}",
+      "outputTruncated": false,
+      "outputPreview": "{\"done\":true,\"green\":true,\"red_cause\":\"\",\"summary\":\"Built the static TODO app at the repository root: index.html, css/styles.css, js/todo.js (pure logic), js/app.js (DOM controller), test/todo.test.js...",
+      "execution": {
+        "runId": "f2dce2e9-3875-455e-bfa6-37b726c18603",
+        "path": "implement",
+        "node": {
+          "id": "implement",
+          "kind": "loop",
+          "command": "__archon_pack__bundled:sdlc:implement::implement"
+        },
+        "invocation": {
+          "id": "d686ca57-8457-4f12-b7f6-6e1b11b8c44e",
+          "startedAt": "2026-12-15T03:07:29.720Z",
+          "loopPath": [],
+          "fanOutPath": [],
+          "checkoutStart": {
+            "kind": "git",
+            "sampledAt": "2026-12-15T03:07:29.958Z",
+            "commit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c",
+            "tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+            "worktree": {
+              "status": "clean"
+            }
+          }
+        },
+        "attempt": {
+          "id": "93ddaf6a-99b3-4a67-9f27-654a3082d8ed",
+          "startedAt": "2026-12-15T03:07:30.084Z",
+          "checkoutStart": {
+            "kind": "git",
+            "sampledAt": "2026-12-15T03:07:29.958Z",
+            "commit": "60fb9b1886c7307ec9911d358bc1ad100071bb9c",
+            "tree": "4b825dc642cb6eb9a060e54bf8d69288fbee4904",
+            "worktree": {
+              "status": "clean"
+            }
+          }
+        },
+        "binding": {
+          "provider": "claude",
+          "model": {
+            "requested": "claude-haiku-5-5",
+            "resolved": {
+              "source": "provider",
+              "value": "claude-haiku-5-5"
+            }
+          },
+          "tier": "large",
+          "sessionPreview": "858a3540",
+          "sessionOrigin": "fresh"
+        },
+        "timing": {
+          "startedAt": "2026-12-15T03:07:30.084Z",
+          "durationMs": 179028
+        },
+        "spend": {
+          "tokens": {
+            "source": "provider",
+            "value": {
+              "input": 1498019,
+              "output": 35399,
+              "cacheRead": 1411180,
+              "cacheWrite": 77245
+            }
+          },
+          "costUsd": {
+            "source": "provider",
+            "value": 0.048219700000000004
+          },
+          "stopReason": {
+            "source": "unavailable",
+            "reason": "not_reported"
+          },
+          "numTurns": {
+            "source": "provider",
+            "value": 29
+          }
+        },
+        "accounting": "node",
+        "lifecycle": {
+          "status": "completed"
+        }
+      },
+      "sessionIds": [
+        "858a3540-81c1-4adc-a8b2-8210190986ad"
+      ]
+    }
+  ]
+}

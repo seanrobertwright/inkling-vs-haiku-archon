@@ -1,0 +1,542 @@
+{
+  "source": "Claude Code session log (summary only)",
+  "sessionId": "858a3540",
+  "claudeCodeVersion": "2.1.347",
+  "modelsSeen": {
+    "claude-haiku-5-5": 23
+  },
+  "apiRequestModels": {
+    "claude-haiku-5-5": 23
+  },
+  "sidechainRows": 0,
+  "instructionFilesLoaded": [],
+  "agentTypesListed": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup",
+    "web-fetch"
+  ],
+  "advisorTool": {
+    "offeredWithModel": "claude-opus-5-5",
+    "timesCalled": 0
+  },
+  "totals": {
+    "costUsd": 0.048219700000000004,
+    "apiDurationMs": 150023,
+    "toolDurationMs": 25407,
+    "sessionDurationMs": 176671,
+    "linesAdded": 865,
+    "linesRemoved": 5,
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 9594,
+        "outputTokens": 35399,
+        "thinkingTokens": 17059,
+        "cacheReadInputTokens": 1411180,
+        "cacheCreationInputTokens": 77245,
+        "cacheCreationEphemeral5mInputTokens": 0,
+        "cacheCreationEphemeral1hInputTokens": 77245,
+        "webSearchRequests": 0,
+        "costUSD": 0.048219700000000004
+      }
+    }
+  },
+  "calls": [
+    {
+      "at": "2026-12-15T03:07:34.400Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 144,
+        "thinking": 37,
+        "cacheRead": 0,
+        "cacheWrite": 36497,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:08:39.029Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Write",
+        "Write",
+        "Write"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 3
+      },
+      "usage": {
+        "input": 2,
+        "output": 17346,
+        "thinking": 14159,
+        "cacheRead": 36497,
+        "cacheWrite": 340,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:08:49.653Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 88,
+        "thinking": 0,
+        "cacheRead": 36837,
+        "cacheWrite": 17717,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:08:51.641Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 302,
+        "thinking": 13,
+        "cacheRead": 54554,
+        "cacheWrite": 605,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:08:54.046Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Write"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 2695,
+        "thinking": 55,
+        "cacheRead": 55159,
+        "cacheWrite": 489,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:06.369Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Edit",
+        "Write"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 2
+      },
+      "usage": {
+        "input": 2,
+        "output": 1800,
+        "thinking": 862,
+        "cacheRead": 55648,
+        "cacheWrite": 2813,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:10.300Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Write"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 2158,
+        "thinking": 29,
+        "cacheRead": 58461,
+        "cacheWrite": 2058,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:18.956Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 538,
+        "thinking": 270,
+        "cacheRead": 60519,
+        "cacheWrite": 2277,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:24.758Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 595,
+        "thinking": 367,
+        "cacheRead": 62796,
+        "cacheWrite": 842,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:40.356Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 2953,
+        "thinking": 0,
+        "cacheRead": 63638,
+        "cacheWrite": 719,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:42.407Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 264,
+        "thinking": 0,
+        "cacheRead": 64357,
+        "cacheWrite": 3054,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:48.347Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 428,
+        "thinking": 105,
+        "cacheRead": 67411,
+        "cacheWrite": 832,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:54.008Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Read",
+        "Read"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 2
+      },
+      "usage": {
+        "input": 2,
+        "output": 200,
+        "thinking": 25,
+        "cacheRead": 68243,
+        "cacheWrite": 589,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:55.728Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 135,
+        "thinking": 0,
+        "cacheRead": 68832,
+        "cacheWrite": 428,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:56.827Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Read",
+        "Read"
+      ],
+      "blocks": {
+        "tool_use": 2
+      },
+      "usage": {
+        "input": 2,
+        "output": 171,
+        "thinking": 0,
+        "cacheRead": 69260,
+        "cacheWrite": 254,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:09:58.808Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Write"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 1772,
+        "thinking": 218,
+        "cacheRead": 69514,
+        "cacheWrite": 1648,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:07.187Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Edit"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 703,
+        "thinking": 423,
+        "cacheRead": 71162,
+        "cacheWrite": 1888,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:09.417Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Edit"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 488,
+        "thinking": 201,
+        "cacheRead": 73050,
+        "cacheWrite": 822,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:11.149Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 444,
+        "thinking": 56,
+        "cacheRead": 73872,
+        "cacheWrite": 609,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:15.143Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 309,
+        "thinking": 0,
+        "cacheRead": 74481,
+        "cacheWrite": 710,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:20.366Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Bash"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "text": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 412,
+        "thinking": 168,
+        "cacheRead": 75191,
+        "cacheWrite": 381,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:26.446Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "Write"
+      ],
+      "blocks": {
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 986,
+        "thinking": 0,
+        "cacheRead": 75572,
+        "cacheWrite": 554,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    },
+    {
+      "at": "2026-12-15T03:10:27.385Z",
+      "model": "claude-haiku-5-5",
+      "tools": [
+        "StructuredOutput"
+      ],
+      "blocks": {
+        "thinking": 1,
+        "tool_use": 1
+      },
+      "usage": {
+        "input": 2,
+        "output": 453,
+        "thinking": 71,
+        "cacheRead": 76126,
+        "cacheWrite": 1119,
+        "iterationTypes": [
+          "message"
+        ]
+      }
+    }
+  ]
+}

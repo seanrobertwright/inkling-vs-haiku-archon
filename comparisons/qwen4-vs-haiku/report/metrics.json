@@ -1,0 +1,340 @@
+{
+  "generatedFrom": "logs/, report/ and the build branches",
+  "workflow": "archon-implement",
+  "workOrder": "BRIEF.md",
+  "strata": {
+    "completedRequestsBefore": 9,
+    "model": "qwen4-35b-a3b-compact",
+    "gpu": "RTX 5060 Ti (15.9 GiB)",
+    "completedRequestsAfter": 30,
+    "completedRequestsDelta": 21
+  },
+  "runs": {
+    "qwen4": {
+      "label": "Qwen4-35B-A3B",
+      "route": "Strata → Pi → Archon",
+      "provider": "pi",
+      "modelRequested": "strata/qwen4-35b-a3b-compact",
+      "tier": "large",
+      "runId": "6963d3cb-02f4-4d73-b1f9-4f95b75ead7b",
+      "status": "completed",
+      "outcome": "succeeded",
+      "declaredGreen": true,
+      "declaredSummary": "Built the complete TODO app from the empty baseline in one session and committed it (3c635b7, tree clean). Pure todo logic in src/todos.js with 14 Node-runner tests (npm test exits 0, covering add/toggle/edit/delete/filter/clear-completed/counter wording plus persistence round-trip and corrupt-data recovery); thin DOM layer in src/app.js implementing all nine behaviours through the exact data-testid contract, localStorage persistence, textContent-only rendering, and a styled responsive layout with accessible names. Validated beyond unit tests with a headless Edge + CDP harness driving the app through every testid hook: 34/34 checks pass with zero console errors, including persistence across reload and corrupt-storage recovery (this harness caught and drove the fix for a favicon 404 that would have shown as a console error). README records all judgment calls where the work order was silent. No deviations from the work order; nothing blocks.",
+      "loopIterationsUsed": 1,
+      "loopIterationsAllowed": 5,
+      "startedAt": "2026-12-15T03:07:33.795Z",
+      "completedAt": "2026-12-15T03:51:54.170Z",
+      "wallClockSeconds": 2660.4,
+      "nodeSeconds": 2647.5,
+      "modelSeconds": 2615.1,
+      "toolSeconds": 31.5,
+      "modelCalls": 21,
+      "modelsSeenInAgentLog": {
+        "strata/qwen4-35b-a3b-compact": 21
+      },
+      "contextFilesLoaded": [
+        "~\\AGENTS.md"
+      ],
+      "toolsOffered": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "structured_output"
+      ],
+      "tokens": {
+        "promptTotal": 716122,
+        "promptFresh": 26576,
+        "cacheRead": 689546,
+        "cacheWrite": 0,
+        "output": 36565,
+        "thinkingWithinOutput": 21935,
+        "averagePromptPerCall": 34101,
+        "firstPrompt": 7927,
+        "largestPrompt": 48825
+      },
+      "outputTokensPerSecond": 14,
+      "costUsd": 0,
+      "costSource": "provider",
+      "toolCalls": {
+        "total": 30,
+        "failed": 1,
+        "byTool": {
+          "bash": 11,
+          "write": 10,
+          "edit": 6,
+          "read": 1,
+          "structured_output": 2
+        }
+      },
+      "code": {
+        "branch": "build/round-2/qwen4-35b-a3b",
+        "commits": [
+          {
+            "sha": "3c635b7",
+            "subject": "Add a self-contained TODO list web app"
+          }
+        ],
+        "files": [
+          "README.md",
+          "favicon.svg",
+          "index.html",
+          "package.json",
+          "src/app.js",
+          "src/todos.js",
+          "styles.css",
+          "test/todos.test.js"
+        ],
+        "fileCount": 8,
+        "nonBlankLines": {
+          "js": 215,
+          "css": 169,
+          "html": 40,
+          "tests": 111,
+          "docs": 63,
+          "other": 12,
+          "appTotal": 424
+        },
+        "shippedBytes": 12187,
+        "dependencies": 0,
+        "testScript": "node --test",
+        "externalUrlsInShippedCode": [],
+        "testIdsPresent": 13,
+        "testIdsRequired": 13,
+        "buildsMarkupFromStrings": false
+      },
+      "unitTests": {
+        "exitCode": 0,
+        "tests": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "acceptance": {
+        "passed": 48,
+        "total": 49,
+        "byArea": {
+          "Load": {
+            "passed": 4,
+            "total": 4
+          },
+          "Empty state": {
+            "passed": 3,
+            "total": 3
+          },
+          "Add": {
+            "passed": 7,
+            "total": 7
+          },
+          "Toggle": {
+            "passed": 3,
+            "total": 4
+          },
+          "Edit": {
+            "passed": 6,
+            "total": 6
+          },
+          "Delete": {
+            "passed": 1,
+            "total": 1
+          },
+          "Filter": {
+            "passed": 6,
+            "total": 6
+          },
+          "Counter": {
+            "passed": 4,
+            "total": 4
+          },
+          "Clear completed": {
+            "passed": 3,
+            "total": 3
+          },
+          "Persistence": {
+            "passed": 3,
+            "total": 3
+          },
+          "Keyboard": {
+            "passed": 4,
+            "total": 4
+          },
+          "Layout": {
+            "passed": 2,
+            "total": 2
+          },
+          "Accessibility": {
+            "passed": 2,
+            "total": 2
+          }
+        },
+        "failures": [
+          {
+            "check": "Toggle: a completed todo looks different",
+            "error": "label style is unchanged after completing (none|rgb(31, 41, 55)|1.00)"
+          }
+        ],
+        "axeViolations": []
+      }
+    },
+    "haiku": {
+      "label": "Claude Haiku 5.5",
+      "route": "Anthropic API → Claude Code CLI → Archon",
+      "provider": "claude",
+      "modelRequested": "claude-haiku-5-5",
+      "tier": "large",
+      "runId": "f2dce2e9-3875-455e-bfa6-37b726c18603",
+      "status": "completed",
+      "outcome": "succeeded",
+      "declaredGreen": true,
+      "declaredSummary": "Built the static TODO app at the repository root: index.html, css/styles.css, js/todo.js (pure logic), js/app.js (DOM controller), test/todo.test.js, package.json with \"test\": \"node --test\" and no dependencies, and README.md recording the choices the work order left open. Committed in three commits on build/round-2/haiku-5-5 (c1a9bf1, 6e8d017, 5c43217); the working tree is clean. On that HEAD, npm test passes 14/14 and a 37-check headless Chrome run through the data-testid hooks passes 37/37, with no console errors and no horizontal scroll at 360px. The browser check used playwright-core in a scratch directory outside the repo, not a repo dependency. Nothing was pushed. Handoff is in artifacts implementation.md.",
+      "loopIterationsUsed": 1,
+      "loopIterationsAllowed": 5,
+      "startedAt": "2026-12-15T03:07:15.592Z",
+      "completedAt": "2026-12-15T03:10:30.249Z",
+      "wallClockSeconds": 194.7,
+      "nodeSeconds": 179,
+      "modelSeconds": 150,
+      "toolSeconds": 26.9,
+      "modelCalls": 23,
+      "modelsSeenInAgentLog": {
+        "claude-haiku-5-5": 23
+      },
+      "contextFilesLoaded": [],
+      "toolsOffered": null,
+      "tokens": {
+        "promptTotal": 1498019,
+        "promptFresh": 9594,
+        "cacheRead": 1411180,
+        "cacheWrite": 77245,
+        "output": 35399,
+        "thinkingWithinOutput": 17059,
+        "averagePromptPerCall": 65131,
+        "firstPrompt": 36499,
+        "largestPrompt": 77247
+      },
+      "outputTokensPerSecond": 236,
+      "costUsd": 0.048219700000000004,
+      "costSource": "provider",
+      "toolCalls": {
+        "total": 28,
+        "failed": 2,
+        "byTool": {
+          "Bash": 12,
+          "Write": 8,
+          "Edit": 3,
+          "Read": 4,
+          "StructuredOutput": 1
+        }
+      },
+      "code": {
+        "branch": "build/round-2/haiku-5-5",
+        "commits": [
+          {
+            "sha": "c1a9bf1",
+            "subject": "Add pure todo logic module and its unit tests"
+          },
+          {
+            "sha": "6e8d017",
+            "subject": "Add the todo page: markup, styling and DOM controller"
+          },
+          {
+            "sha": "5c43217",
+            "subject": "Document the todo app and the choices the brief left open"
+          }
+        ],
+        "files": [
+          "README.md",
+          "css/styles.css",
+          "index.html",
+          "js/app.js",
+          "js/todo.js",
+          "package.json",
+          "test/todo.test.js"
+        ],
+        "fileCount": 7,
+        "nonBlankLines": {
+          "js": 280,
+          "css": 212,
+          "html": 43,
+          "tests": 107,
+          "docs": 64,
+          "other": 11,
+          "appTotal": 535
+        },
+        "shippedBytes": 13818,
+        "dependencies": 0,
+        "testScript": "node --test",
+        "externalUrlsInShippedCode": [],
+        "testIdsPresent": 13,
+        "testIdsRequired": 13,
+        "buildsMarkupFromStrings": false
+      },
+      "unitTests": {
+        "exitCode": 0,
+        "tests": 14,
+        "passed": 14,
+        "failed": 0
+      },
+      "acceptance": {
+        "passed": 49,
+        "total": 49,
+        "byArea": {
+          "Load": {
+            "passed": 4,
+            "total": 4
+          },
+          "Empty state": {
+            "passed": 3,
+            "total": 3
+          },
+          "Add": {
+            "passed": 7,
+            "total": 7
+          },
+          "Toggle": {
+            "passed": 4,
+            "total": 4
+          },
+          "Edit": {
+            "passed": 6,
+            "total": 6
+          },
+          "Delete": {
+            "passed": 1,
+            "total": 1
+          },
+          "Filter": {
+            "passed": 6,
+            "total": 6
+          },
+          "Counter": {
+            "passed": 4,
+            "total": 4
+          },
+          "Clear completed": {
+            "passed": 3,
+            "total": 3
+          },
+          "Persistence": {
+            "passed": 3,
+            "total": 3
+          },
+          "Keyboard": {
+            "passed": 4,
+            "total": 4
+          },
+          "Layout": {
+            "passed": 2,
+            "total": 2
+          },
+          "Accessibility": {
+            "passed": 2,
+            "total": 2
+          }
+        },
+        "failures": [],
+        "axeViolations": []
+      }
+    }
+  }
+}

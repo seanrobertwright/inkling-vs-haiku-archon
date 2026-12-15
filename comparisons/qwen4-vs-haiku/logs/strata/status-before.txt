@@ -1,0 +1,24 @@
+STRATA  Overview    [LIVE]
+[1 Overview]  2 Serving  3 Requests  4 Engine  5 Hardware  6 Logs
+--------------------------------------------------------------------------------
+Model qwen4-35b-a3b-compact  READY
+In flight 0   Slots occupied --/1   Engine waiting --   Pre-admit 0
+Answer speed  -- [engine, -- window]
+Prompt reading -- [reported mean]
+First engine token 31.475 s [last completed, since queue entry]
+Completed     9 [server lifetime]
+
+Hardware
+GPU 0   RTX 5060 Ti          11.7/15.9 GiB        3%    54 C     28 W   Gen4 x8
+
+Recent requests (finished; identities unavailable in legacy telemetry)
+#1   disconnect    in 22,143   out 244      48.5 s
+#2   stop          in 20,833   out 263      57.5 s
+#3   stop          in 18,690   out 804      70.9 s
+#4   stop          in 18,285   out 346      33.7 s
+#5   cancel        in 8,688    out 0        77.3 s
+#6   stop          in 18,223   out 35       473.4 s
+#7   stop          in 177      out 27       54.3 s
+
+Sample age 0.0 s   Source server-v1
+1-6 views  / filter  Space freeze  r refresh  t theme  ? help  q quit
