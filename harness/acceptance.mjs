@@ -423,7 +423,8 @@ check('Accessibility', 'every control has an accessible name', async ({ page }) 
   const unnamed = [];
   for (const id of ids) {
     const snapshot = await page.locator(tid(id)).first().ariaSnapshot();
-    if (!/^- \w+ "[^"]+"/.test(snapshot.trim())) unnamed.push(`${id} → ${snapshot.trim().split('\n')[0]}`);
+    // The snapshot is YAML, so an entry whose name holds a colon comes wrapped in quotes.
+    if (!/^- '?\w+ "[^"]+"/.test(snapshot.trim())) unnamed.push(`${id} → ${snapshot.trim().split('\n')[0]}`);
   }
   assertEqual(unnamed, [], 'controls without an accessible name');
 });

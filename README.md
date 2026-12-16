@@ -9,9 +9,11 @@ driven through the Claude Code CLI.
 |---|---|---|
 | Inkling-2-mini vs Haiku 5.5 | [`report/REPORT.md`](report/REPORT.md) | `build/inkling-2-mini`, `build/haiku-5-5` |
 | Qwen4-35B-A3B vs Haiku 5.5 | [`comparisons/qwen4-vs-haiku/report/REPORT.md`](comparisons/qwen4-vs-haiku/report/REPORT.md) | `build/round-2/qwen4-35b-a3b`, `build/round-2/haiku-5-5` |
+| Qwen3.8-Flash-Next vs Haiku 5.5 | [`comparisons/qwen3.8-flash-vs-haiku/report/REPORT.md`](comparisons/qwen3.8-flash-vs-haiku/report/REPORT.md) | `build/round-3/qwen3.8-flash-next`, `build/round-3/haiku-5-5` |
 
-Haiku built its app again for the second comparison, so there are four separate apps,
-each on its own branch and each started from the empty `baseline` branch.
+Haiku built its app again for each comparison, so there are six separate apps, each on
+its own branch and each started from the empty `baseline` branch. The third report also
+sets all the runs side by side.
 
 ## Inkling-2-mini vs Haiku 5.5
 
@@ -21,10 +23,14 @@ each on its own branch and each started from the empty `baseline` branch.
 
 ![Qwen4-35B-A3B and Haiku 5.5 home screens](comparisons/qwen4-vs-haiku/report/screenshots/side-by-side.png)
 
+## Qwen3.8-Flash-Next vs Haiku 5.5
+
+![Qwen3.8-Flash-Next and Haiku 5.5 home screens](comparisons/qwen3.8-flash-vs-haiku/report/screenshots/side-by-side.png)
+
 ## What is here
 
-The first comparison's files are at the root. The second's are under
-[`comparisons/qwen4-vs-haiku`](comparisons/qwen4-vs-haiku), laid out the same way.
+The first comparison's files are at the root. The others are under
+[`comparisons`](comparisons), laid out the same way.
 
 | Path | What it is |
 |---|---|
@@ -57,7 +63,8 @@ The grading needs this repository with its other branches, Node 24, `tar` and a 
 download:
 
 ```sh
-for b in baseline build/inkling-2-mini build/haiku-5-5 build/round-2/qwen4-35b-a3b build/round-2/haiku-5-5; do
+for b in baseline build/inkling-2-mini build/haiku-5-5 build/round-2/qwen4-35b-a3b \
+  build/round-2/haiku-5-5 build/round-3/qwen3.8-flash-next build/round-3/haiku-5-5; do
   git fetch origin "$b:$b"
 done
 cd harness && npm ci && npx playwright install chromium && cd ..
@@ -71,18 +78,21 @@ node harness/metrics.mjs    # report/metrics.json
 node harness/report.mjs     # report/REPORT.md
 ```
 
-For the second, the same scripts take its folder. The image step needs Python with Pillow:
+For the others, the same scripts take the comparison's folder. The image step needs Python
+with Pillow:
 
 ```sh
-node harness/grade.mjs comparisons/qwen4-vs-haiku
-node harness/metrics.mjs comparisons/qwen4-vs-haiku
-python harness/images.py comparisons/qwen4-vs-haiku
-node comparisons/qwen4-vs-haiku/report.mjs
+c=comparisons/qwen4-vs-haiku      # or comparisons/qwen3.8-flash-vs-haiku
+node harness/grade.mjs $c
+node harness/metrics.mjs $c
+python harness/images.py $c
+node $c/report.mjs
 ```
 
-`harness/gather-logs.mjs` is the one script that reads outside the repository. It copies
-the logs out of Archon's home on the machine the runs happened on, and replaces home
-paths, the machine name and account names with placeholders.
+Two scripts read outside the repository, on the machine the runs happened on.
+`harness/gather-logs.mjs` copies the logs out of Archon's home and replaces home paths,
+the machine name and account names with placeholders. `harness/strata-accounting.mjs`
+reads Strata's engine log to separate a run's requests from any other program's.
 
 ## Private details check
 

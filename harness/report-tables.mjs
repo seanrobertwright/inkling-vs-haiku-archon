@@ -15,6 +15,7 @@ export function reportTables(local, cloud) {
     headline: table([
       row('Held-out acceptance checks passed', `**${local.acceptance.passed} / ${local.acceptance.total}**`, `**${cloud.acceptance.passed} / ${cloud.acceptance.total}**`),
       row('Wall-clock time for the run', `**${mmss(local.wallClockSeconds)}**`, `**${mmss(cloud.wallClockSeconds)}**`),
+      ...(local.queuedSeconds ? [row('Wall clock without queueing (estimate)', `**${mmss(local.wallClockWithoutQueueSeconds)}**`, 'no queueing')] : []),
       row('API cost', `**${usd(local.costUsd)}** (local; electricity not measured)`, `**${usd(cloud.costUsd)}** (as reported by Claude Code)`),
       row('Output speed', `${local.outputTokensPerSecond} tokens/s`, `${cloud.outputTokensPerSecond} tokens/s`),
       row('Sessions used (of ' + local.loopIterationsAllowed + ' allowed)', local.loopIterationsUsed, cloud.loopIterationsUsed),
@@ -31,6 +32,7 @@ export function reportTables(local, cloud) {
       row('Wall clock, launch to finish', mmss(local.wallClockSeconds), mmss(cloud.wallClockSeconds)),
       row('Time inside the workflow node', mmss(local.nodeSeconds), mmss(cloud.nodeSeconds)),
       row('Time waiting on the model', `${n(local.modelSeconds)} s (${pct(local.modelSeconds, local.nodeSeconds)} of the node)`, `${n(cloud.modelSeconds)} s (${pct(cloud.modelSeconds, cloud.nodeSeconds)} of the node)`),
+      ...(local.queuedSeconds ? [row('Time queued behind other requests', `${n(local.queuedSeconds)} s (${pct(local.queuedSeconds, local.nodeSeconds)} of the node)`, 'none')] : []),
       row('Time running tools', `${n(local.toolSeconds)} s`, `${n(cloud.toolSeconds)} s`),
       row('Output speed (output tokens ÷ model time)', `${local.outputTokensPerSecond} tokens/s`, `${cloud.outputTokensPerSecond} tokens/s`),
     ]),

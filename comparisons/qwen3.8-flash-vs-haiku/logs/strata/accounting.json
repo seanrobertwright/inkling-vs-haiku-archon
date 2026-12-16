@@ -1,0 +1,14 @@
+{
+  "run": "qwen3.8-flash",
+  "runRequests": 45,
+  "runEngineMs": 3791866,
+  "runCallMs": 6519993,
+  "queuedMs": 2728127,
+  "otherRequests": 25,
+  "otherEngineMs": 2737793,
+  "firstPrompt": {
+    "tokens": 7980,
+    "readMs": 204136,
+    "tokensPerSecond": 39.1
+  }
+}

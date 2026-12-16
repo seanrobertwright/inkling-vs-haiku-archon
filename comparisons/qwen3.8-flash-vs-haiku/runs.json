@@ -1,0 +1,26 @@
+{
+  "workflow": "archon-implement",
+  "workOrder": "BRIEF.md",
+  "baselineBranch": "baseline",
+  "runs": {
+    "qwen3.8-flash": {
+      "label": "Qwen3.8-Flash-Next",
+      "route": "Strata → Pi → Archon",
+      "provider": "pi",
+      "model": "strata/qwen3.8-flash-next-iq3_s",
+      "config": "configs/qwen3.8-flash.yaml",
+      "branch": "build/round-3/qwen3.8-flash-next",
+      "runId": "3bcdee83-ca0a-4a9f-a788-6a9e1aeedde2"
+    },
+    "haiku": {
+      "label": "Claude Haiku 5.5",
+      "route": "Anthropic API → Claude Code CLI → Archon",
+      "provider": "claude",
+      "model": "claude-haiku-5-5",
+      "config": "configs/haiku.yaml",
+      "branch": "build/round-3/haiku-5-5",
+      "runId": "ce3b89b5-b49e-433f-93a9-683afb790f02"
+    }
+  },
+  "earlierAttempts": []
+}

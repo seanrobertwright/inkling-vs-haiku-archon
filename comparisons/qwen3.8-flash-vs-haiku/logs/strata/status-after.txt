@@ -1,0 +1,24 @@
+STRATA  Overview    [LIVE]
+[1 Overview]  2 Serving  3 Requests  4 Engine  5 Hardware  6 Logs
+--------------------------------------------------------------------------------
+Model qwen3.8-flash-next-iq3_s  READY
+In flight 0   Slots occupied --/1   Engine waiting --   Pre-admit 0
+Answer speed  -- [engine, -- window]
+Prompt reading -- [reported mean]
+First engine token 1.453 s [last completed, since queue entry]
+Completed     82 [server lifetime]
+
+Hardware
+GPU 0   RTX 5060 Ti          12.4/15.9 GiB        0%    43 C     26 W   Gen4 x8
+
+Recent requests (finished; identities unavailable in legacy telemetry)
+#1   stop          in 63,058   out 800      57.9 s
+#2   stop          in 62,752   out 240      17.5 s
+#3   stop          in 60,907   out 1,766    131.0 s
+#4   stop          in 60,542   out 325      32.2 s
+#5   stop          in 59,926   out 365      22.0 s
+#6   stop          in 59,122   out 432      34.2 s
+#7   stop          in 58,779   out 248      18.6 s
+
+Sample age 0.0 s   Source server-v1
+1-6 views  / filter  Space freeze  r refresh  t theme  ? help  q quit

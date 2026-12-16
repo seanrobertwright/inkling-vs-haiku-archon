@@ -1,0 +1,37 @@
+$ npm test   (exit 0, 546 ms)
+
+> inkling-todo@1.0.0 test
+> node --test
+
+✔ index.html declares every static hook (0.7596ms)
+✔ the app builds every todo-item hook and marks completion on it (1.0076ms)
+✔ todo text reaches the DOM as text, never as markup (0.1464ms)
+✔ the page loads no resource from another host (0.1899ms)
+✔ a saved list round-trips through storage (1.2798ms)
+✔ missing saved data loads as an empty list (0.6455ms)
+✔ corrupt saved data loads as an empty list instead of throwing (0.1896ms)
+✔ a single bad entry discards the whole list (0.1226ms)
+✔ a saved list keeps text and completed state (0.1394ms)
+✔ add appends to the end and clears nothing else (1.288ms)
+✔ add trims surrounding whitespace (0.122ms)
+✔ add ignores empty and whitespace-only input (0.1145ms)
+✔ add keeps text exactly as typed, markup included (0.1039ms)
+✔ add never reuses an id already in the list (0.1417ms)
+✔ add does not mutate the input list (0.106ms)
+✔ toggle flips completed both ways (0.1525ms)
+✔ edit replaces text with the trimmed value (0.161ms)
+✔ editing to empty text deletes the todo (0.1317ms)
+✔ delete removes just that todo and keeps the order (0.1727ms)
+✔ filters select the right todos in insertion order (0.1618ms)
+✔ clear completed removes every completed todo (0.1119ms)
+✔ countActive counts only active todos (0.0957ms)
+✔ countLabel matches the required wording (0.0863ms)
+✔ hasCompleted reports whether any todo is completed (0.0894ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 117.2737

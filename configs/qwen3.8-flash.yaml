@@ -1,0 +1,23 @@
+# Archon config layer: the whole run uses Qwen3.8-Flash-Next (IQ3_S build), served locally
+# by Strata, through the Pi provider, and no other model.
+# Load with: archon workflow run ... --config configs/qwen3.8-flash.yaml
+#
+# - The default assistant, its default model and every tier resolve to the one model.
+# - enableExtensions: false skips Pi extension discovery, so no installed extension
+#   (a subagent runner, for example) can call a different model.
+assistant: pi
+assistants:
+  pi:
+    model: strata/qwen3.8-flash-next-iq3_s
+    enableExtensions: false
+    interactive: false
+tiers:
+  small:
+    provider: pi
+    model: strata/qwen3.8-flash-next-iq3_s
+  medium:
+    provider: pi
+    model: strata/qwen3.8-flash-next-iq3_s
+  large:
+    provider: pi
+    model: strata/qwen3.8-flash-next-iq3_s

@@ -1,0 +1,368 @@
+{
+  "generatedFrom": "logs/, report/ and the build branches",
+  "workflow": "archon-implement",
+  "workOrder": "BRIEF.md",
+  "strata": {
+    "completedRequestsBefore": 12,
+    "model": "qwen3.8-flash-next-iq3_s",
+    "gpu": "RTX 5060 Ti (15.9 GiB)",
+    "completedRequestsAfter": 82,
+    "completedRequestsDelta": 70
+  },
+  "runs": {
+    "qwen3.8-flash": {
+      "label": "Qwen3.8-Flash-Next",
+      "route": "Strata → Pi → Archon",
+      "provider": "pi",
+      "modelRequested": "strata/qwen3.8-flash-next-iq3_s",
+      "tier": "large",
+      "runId": "3bcdee83-ca0a-4a9f-a788-6a9e1aeedde2",
+      "status": "completed",
+      "outcome": "succeeded",
+      "declaredGreen": true,
+      "declaredSummary": "Built the static TODO app from the empty baseline in one commit (7f94a36): index.html + styles.css + src/main.js for the DOM, src/todos.js for pure todo logic, src/storage.js for localStorage parsing/persistence, three test files, package.json with `node --test` and no dependencies, and a README recording every choice where the order was silent. The operator's request for this run was empty, so the work order carried the work; no conflicts to resolve and no findings to judge. Validation on the committed HEAD with a clean tree: `npm test` exits 0 with 24/24 passing (add/trim/blank, toggle, edit incl. empty-deletes, delete, three filters, clear completed, counter wording, corrupt/missing saved data, DOM hook contract). I also ran a dependency-free browser acceptance harness (Python static server + headless Chrome over CDP using Node's built-in WebSocket, scratch kept outside the repo): 74 checks passed with 0 console errors/warnings and 0 failed network requests, covering every numbered behaviour through its data-testid, `<b>hi</b>` rendering as text, reload persistence, filter reset, five corrupt-storage variants starting empty, and no horizontal scrolling at 360px. A second harness with trusted keyboard/mouse events proved Enter-to-add, real double-click editing, Tab reaching every control (hidden clear-completed not tabbable), Enter activating filters and Space toggling a checkbox with focus retained. Nothing blocks; the project defines no linter or type-checker, which the README states rather than leaving silent, and no dependency changes were made.",
+      "loopIterationsUsed": 1,
+      "loopIterationsAllowed": 5,
+      "startedAt": "2026-12-15T23:22:24.918Z",
+      "completedAt": "2026-12-16T01:11:55.096Z",
+      "wallClockSeconds": 6570.2,
+      "nodeSeconds": 6558.8,
+      "modelSeconds": 3791.9,
+      "toolSeconds": 37.1,
+      "queuedSeconds": 2728.1,
+      "wallClockWithoutQueueSeconds": 3842.1,
+      "modelCalls": 45,
+      "modelsSeenInAgentLog": {
+        "strata/qwen3.8-flash-next-iq3_s": 45
+      },
+      "contextFilesLoaded": [
+        "~\\AGENTS.md"
+      ],
+      "toolsOffered": [
+        "read",
+        "bash",
+        "edit",
+        "write",
+        "structured_output"
+      ],
+      "tokens": {
+        "promptTotal": 1802664,
+        "promptFresh": 19034,
+        "cacheRead": 1783630,
+        "cacheWrite": 0,
+        "output": 48329,
+        "thinkingWithinOutput": 22372,
+        "averagePromptPerCall": 40059,
+        "firstPrompt": 7980,
+        "largestPrompt": 63058
+      },
+      "outputTokensPerSecond": 12.7,
+      "costUsd": 0,
+      "costSource": "provider",
+      "toolCalls": {
+        "total": 49,
+        "failed": 0,
+        "byTool": {
+          "bash": 21,
+          "write": 17,
+          "edit": 9,
+          "read": 1,
+          "structured_output": 1
+        }
+      },
+      "code": {
+        "branch": "build/round-3/qwen3.8-flash-next",
+        "commits": [
+          {
+            "sha": "7f94a36",
+            "subject": "Add a static TODO app built from plain HTML, CSS and modules"
+          }
+        ],
+        "files": [
+          "README.md",
+          "index.html",
+          "package.json",
+          "src/main.js",
+          "src/storage.js",
+          "src/todos.js",
+          "styles.css",
+          "test/contract.test.js",
+          "test/storage.test.js",
+          "test/todos.test.js"
+        ],
+        "fileCount": 10,
+        "nonBlankLines": {
+          "js": 283,
+          "css": 217,
+          "html": 56,
+          "tests": 206,
+          "docs": 62,
+          "other": 10,
+          "appTotal": 556
+        },
+        "shippedBytes": 15798,
+        "dependencies": 0,
+        "testScript": "node --test",
+        "externalUrlsInShippedCode": [],
+        "testIdsPresent": 13,
+        "testIdsRequired": 13,
+        "buildsMarkupFromStrings": false
+      },
+      "unitTests": {
+        "exitCode": 0,
+        "tests": 24,
+        "passed": 24,
+        "failed": 0
+      },
+      "acceptance": {
+        "passed": 48,
+        "total": 49,
+        "byArea": {
+          "Load": {
+            "passed": 4,
+            "total": 4
+          },
+          "Empty state": {
+            "passed": 3,
+            "total": 3
+          },
+          "Add": {
+            "passed": 7,
+            "total": 7
+          },
+          "Toggle": {
+            "passed": 4,
+            "total": 4
+          },
+          "Edit": {
+            "passed": 6,
+            "total": 6
+          },
+          "Delete": {
+            "passed": 1,
+            "total": 1
+          },
+          "Filter": {
+            "passed": 6,
+            "total": 6
+          },
+          "Counter": {
+            "passed": 4,
+            "total": 4
+          },
+          "Clear completed": {
+            "passed": 3,
+            "total": 3
+          },
+          "Persistence": {
+            "passed": 3,
+            "total": 3
+          },
+          "Keyboard": {
+            "passed": 4,
+            "total": 4
+          },
+          "Layout": {
+            "passed": 2,
+            "total": 2
+          },
+          "Accessibility": {
+            "passed": 1,
+            "total": 2
+          }
+        },
+        "failures": [
+          {
+            "check": "Accessibility: axe-core finds no violations (empty and populated)",
+            "error": "violations: expected [], got [\"populated: color-contrast (serious, 1 nodes)\"]"
+          }
+        ],
+        "axeViolations": [
+          {
+            "state": "populated",
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodes": 1
+          }
+        ]
+      }
+    },
+    "haiku": {
+      "label": "Claude Haiku 5.5",
+      "route": "Anthropic API → Claude Code CLI → Archon",
+      "provider": "claude",
+      "modelRequested": "claude-haiku-5-5",
+      "tier": "large",
+      "runId": "ce3b89b5-b49e-433f-93a9-683afb790f02",
+      "status": "completed",
+      "outcome": "succeeded",
+      "declaredGreen": true,
+      "declaredSummary": "Built the TODO app from the empty repository as a static HTML/CSS/ES-module page with no dependencies and no build step. Pure todo logic lives in js/todo.js, DOM and localStorage code in js/app.js, and the README records the choices the work order left open. npm test passes 16 of 16 on the committed HEAD. A headless-Edge browser script (kept outside the repo) passed every behaviour check through the data-testid hooks, with no console errors and no off-origin requests. Work is in two commits (088a2c7, 8edb3a1) and the tree is clean. The browser script is not committed, so the repo has no automated browser test. No discoveries were proved.",
+      "loopIterationsUsed": 1,
+      "loopIterationsAllowed": 5,
+      "startedAt": "2026-12-15T23:19:04.506Z",
+      "completedAt": "2026-12-15T23:21:59.917Z",
+      "wallClockSeconds": 175.4,
+      "nodeSeconds": 159.1,
+      "modelSeconds": 142.8,
+      "toolSeconds": 15.5,
+      "modelCalls": 23,
+      "modelsSeenInAgentLog": {
+        "claude-haiku-5-5": 23
+      },
+      "contextFilesLoaded": [],
+      "toolsOffered": null,
+      "tokens": {
+        "promptTotal": 1354560,
+        "promptFresh": 9594,
+        "cacheRead": 1270273,
+        "cacheWrite": 74693,
+        "output": 32864,
+        "thinkingWithinOutput": 13039,
+        "averagePromptPerCall": 58894,
+        "firstPrompt": 36534,
+        "largestPrompt": 74695
+      },
+      "outputTokensPerSecond": 230.1,
+      "costUsd": 0.04503272999999999,
+      "costSource": "provider",
+      "toolCalls": {
+        "total": 26,
+        "failed": 0,
+        "byTool": {
+          "Bash": 9,
+          "Write": 9,
+          "Edit": 5,
+          "Read": 2,
+          "StructuredOutput": 1
+        }
+      },
+      "code": {
+        "branch": "build/round-3/haiku-5-5",
+        "commits": [
+          {
+            "sha": "088a2c7",
+            "subject": "Add pure todo logic with Node unit tests"
+          },
+          {
+            "sha": "8edb3a1",
+            "subject": "Add the todo page, styles and README"
+          }
+        ],
+        "files": [
+          "README.md",
+          "index.html",
+          "js/app.js",
+          "js/todo.js",
+          "package.json",
+          "styles.css",
+          "test/todo.test.js"
+        ],
+        "fileCount": 7,
+        "nonBlankLines": {
+          "js": 294,
+          "css": 211,
+          "html": 47,
+          "tests": 123,
+          "docs": 79,
+          "other": 11,
+          "appTotal": 552
+        },
+        "shippedBytes": 14904,
+        "dependencies": 0,
+        "testScript": "node --test",
+        "externalUrlsInShippedCode": [],
+        "testIdsPresent": 13,
+        "testIdsRequired": 13,
+        "buildsMarkupFromStrings": false
+      },
+      "unitTests": {
+        "exitCode": 0,
+        "tests": 16,
+        "passed": 16,
+        "failed": 0
+      },
+      "acceptance": {
+        "passed": 48,
+        "total": 49,
+        "byArea": {
+          "Load": {
+            "passed": 4,
+            "total": 4
+          },
+          "Empty state": {
+            "passed": 3,
+            "total": 3
+          },
+          "Add": {
+            "passed": 7,
+            "total": 7
+          },
+          "Toggle": {
+            "passed": 4,
+            "total": 4
+          },
+          "Edit": {
+            "passed": 6,
+            "total": 6
+          },
+          "Delete": {
+            "passed": 1,
+            "total": 1
+          },
+          "Filter": {
+            "passed": 6,
+            "total": 6
+          },
+          "Counter": {
+            "passed": 4,
+            "total": 4
+          },
+          "Clear completed": {
+            "passed": 3,
+            "total": 3
+          },
+          "Persistence": {
+            "passed": 3,
+            "total": 3
+          },
+          "Keyboard": {
+            "passed": 4,
+            "total": 4
+          },
+          "Layout": {
+            "passed": 2,
+            "total": 2
+          },
+          "Accessibility": {
+            "passed": 1,
+            "total": 2
+          }
+        },
+        "failures": [
+          {
+            "check": "Accessibility: axe-core finds no violations (empty and populated)",
+            "error": "violations: expected [], got [\"empty: color-contrast (serious, 4 nodes)\",\"populated: color-contrast (serious, 5 nodes)\"]"
+          }
+        ],
+        "axeViolations": [
+          {
+            "state": "empty",
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodes": 4
+          },
+          {
+            "state": "populated",
+            "id": "color-contrast",
+            "impact": "serious",
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "nodes": 5
+          }
+        ]
+      }
+    }
+  }
+}

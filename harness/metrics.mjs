@@ -16,6 +16,8 @@ const sum = (values) => values.reduce((a, b) => a + b, 0);
 const round = (n, places = 1) => Number(n.toFixed(places));
 const manifest = await json('runs.json');
 
+const accounting = await json('logs', 'strata', 'accounting.json').catch(() => null);
+
 const TEST_IDS = [
   'new-todo', 'todo-list', 'todo-item', 'todo-toggle', 'todo-label', 'todo-edit', 'todo-delete',
   'filter-all', 'filter-active', 'filter-completed', 'items-left', 'clear-completed', 'empty-state',
@@ -48,7 +50,10 @@ async function runMetrics(name, run) {
   // Model time and tokens per call come from the agent's own session log.
   const modelCalls = session.calls.length;
   const thinking = session.totals?.modelUsage ? sum(Object.values(session.totals.modelUsage).map((m) => m.thinkingTokens)) : sum(session.calls.map((c) => c.usage.thinking));
-  const modelMs = session.totals?.apiDurationMs ?? sum(session.calls.map((c) => c.durationMs));
+  // When other programs used the model server too (strata-accounting.mjs), the engine's own
+  // time on this run is the model time and the rest of each call was spent queueing.
+  const shared = accounting?.run === name ? accounting : null;
+  const modelMs = shared?.runEngineMs ?? session.totals?.apiDurationMs ?? sum(session.calls.map((c) => c.durationMs));
   const freshInput = tokens.input - tokens.cacheRead - tokens.cacheWrite;
 
   const wallMs = Date.parse(record.completed_at) - Date.parse(record.started_at);
@@ -71,6 +76,7 @@ async function runMetrics(name, run) {
     nodeSeconds: round(exec.timing.durationMs / 1000),
     modelSeconds: round(modelMs / 1000),
     toolSeconds: round(toolMs / 1000),
+    ...(shared && { queuedSeconds: round(shared.queuedMs / 1000), wallClockWithoutQueueSeconds: round((wallMs - shared.queuedMs) / 1000) }),
     modelCalls,
     modelsSeenInAgentLog: session.modelsSeen,
     contextFilesLoaded: session.contextFilesInSystemPrompt ?? session.instructionFilesLoaded ?? [],

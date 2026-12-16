@@ -1,0 +1,29 @@
+$ npm test   (exit 0, 513 ms)
+
+> todo-app@1.0.0 test
+> node --test
+
+✔ add appends a trimmed todo to the end (1.3965ms)
+✔ add ignores empty and whitespace-only text (0.1019ms)
+✔ add does not mutate the input list (0.1381ms)
+✔ toggle flips completed state for only the matching todo (0.1435ms)
+✔ toggle leaves the list alone for an unknown id (0.1146ms)
+✔ edit saves trimmed text and keeps the todo in place (0.1398ms)
+✔ edit with empty or whitespace text deletes the todo (0.1561ms)
+✔ delete removes only the matching todo (0.1203ms)
+✔ filter returns all, active or completed todos in order (0.1611ms)
+✔ clear completed removes every completed todo and keeps the rest (0.2031ms)
+✔ countActive counts only incomplete todos (0.1104ms)
+✔ items-left wording uses singular only for exactly one (0.0828ms)
+✔ stored data round-trips through JSON (0.1416ms)
+✔ missing or corrupt storage yields an empty list (0.1026ms)
+✔ malformed entries are dropped and valid ones kept in order (0.1221ms)
+✔ stored text is kept as plain text, never interpreted (0.1478ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 88.7541
