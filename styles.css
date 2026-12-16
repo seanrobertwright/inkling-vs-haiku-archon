@@ -1,0 +1,252 @@
+:root {
+  --bg: #eef1f6;
+  --surface: #ffffff;
+  --ink: #1f2430;
+  --ink-soft: #6b7280;
+  --ink-faint: #99a1af;
+  --line: #e3e7ee;
+  --accent: #4b3fe4;
+  --accent-soft: #edeaff;
+  --danger: #c0392b;
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e8ebf3 0%, var(--bg) 45%) no-repeat, var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  display: flex;
+  justify-content: center;
+  padding: 48px 20px 64px;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+}
+
+.app-header {
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 7vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+}
+
+.tagline {
+  margin: 4px 0 0;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.new-todo-form {
+  margin-bottom: 20px;
+}
+
+.new-todo-input {
+  width: 100%;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+  box-shadow: 0 1px 2px rgba(20, 24, 40, 0.05);
+}
+
+.new-todo-input::placeholder {
+  color: var(--ink-faint);
+}
+
+.list-area {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 1px 2px rgba(20, 24, 40, 0.05);
+  overflow: hidden;
+}
+
+.todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.todo-item:last-child {
+  border-bottom: 0;
+}
+
+.todo-toggle {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.todo-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.todo-item[data-completed="true"] .todo-label {
+  color: var(--ink-faint);
+  text-decoration: line-through;
+}
+
+.todo-edit {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 8px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.todo-delete {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-faint);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.todo-delete:hover {
+  background: #fdeceb;
+  color: var(--danger);
+}
+
+.empty-state {
+  margin: 0;
+  padding: 32px 20px;
+  color: var(--ink-soft);
+  text-align: center;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 4px 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.counter {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.filters {
+  display: flex;
+  gap: 4px;
+  margin: 0 auto;
+}
+
+.filter,
+.clear-completed {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.filter:hover,
+.clear-completed:hover {
+  border-color: var(--line);
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.clear-completed {
+  margin-left: auto;
+}
+
+.hint {
+  margin: 20px 4px 0;
+  color: var(--ink-faint);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+button:focus-visible,
+input:focus-visible,
+.todo-label:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 28px 14px 48px;
+  }
+
+  .toolbar {
+    justify-content: space-between;
+  }
+
+  .filters {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .clear-completed {
+    margin-left: 0;
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

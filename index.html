@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inkling TODO</title>
+    <!-- Empty icon: without it the browser requests /favicon.ico and logs a 404. -->
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>todo</h1>
+        <p class="tagline">Write it down, tick it off.</p>
+      </header>
+
+      <form class="new-todo-form" autocomplete="off">
+        <label class="visually-hidden" for="new-todo">Add a todo</label>
+        <input
+          id="new-todo"
+          data-testid="new-todo"
+          type="text"
+          class="new-todo-input"
+          placeholder="What needs doing?"
+        />
+      </form>
+
+      <section class="list-area" id="list-area" aria-label="Todos">
+        <ul class="todo-list" data-testid="todo-list"></ul>
+      </section>
+
+      <footer class="toolbar">
+        <span class="counter" data-testid="items-left" aria-live="polite">0 items left</span>
+
+        <div class="filters" aria-label="Filter todos">
+          <button type="button" class="filter" data-testid="filter-all" aria-pressed="true">
+            All
+          </button>
+          <button type="button" class="filter" data-testid="filter-active" aria-pressed="false">
+            Active
+          </button>
+          <button
+            type="button"
+            class="filter"
+            data-testid="filter-completed"
+            aria-pressed="false"
+          >
+            Completed
+          </button>
+        </div>
+
+        <button type="button" class="clear-completed" data-testid="clear-completed" hidden>
+          Clear completed
+        </button>
+      </footer>
+
+      <p class="hint">Press Enter to add. Double-click a todo, or focus it and press F2, to edit.</p>
+    </main>
+
+    <script type="module" src="src/main.js"></script>
+  </body>
+</html>

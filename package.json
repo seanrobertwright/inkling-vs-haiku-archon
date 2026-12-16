@@ -1,0 +1,10 @@
+{
+  "name": "inkling-todo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A small static TODO app: plain HTML, CSS and ES modules, no dependencies.",
+  "scripts": {
+    "test": "node --test"
+  }
+}
